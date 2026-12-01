@@ -93,7 +93,39 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
 #splash .name { font-family: "Playfair Display", Georgia, serif; letter-spacing: .18em; font-size: 22px; color: var(--dore); }
 @keyframes pop { from { opacity: 0; transform: scale(.85); } to { opacity: 1; transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { #splash img { animation: none; } .bar > i { transition: none; } }
+
+#ptr { position:fixed; top:0; left:50%; width:38px; height:38px; margin-left:-19px; border-radius:50%; background:#171717; display:flex; align-items:center; justify-content:center; transform:translateY(-70px); transition:transform .2s ease; z-index:60; box-shadow:0 2px 8px rgba(0,0,0,.25); }
+#ptr .spin { width:18px; height:18px; border:2px solid #B99A65; border-top-color:transparent; border-radius:50%; }
+#ptr.spinning .spin { animation:ptrrot .8s linear infinite; }
+@keyframes ptrrot { to { transform:rotate(360deg); } }
 </style>
+
+
+<div id="ptr" aria-hidden="true"><div class="spin"></div></div>
+<script>
+(function () {
+  var startY = 0, pulling = false, dist = 0, ptr = document.getElementById("ptr");
+  document.addEventListener("touchstart", function (e) {
+    if (window.scrollY <= 0) { startY = e.touches[0].clientY; pulling = true; dist = 0; }
+  }, { passive: true });
+  document.addEventListener("touchmove", function (e) {
+    if (!pulling) return;
+    var d = e.touches[0].clientY - startY;
+    if (d > 0) { dist = Math.min(d, 120); ptr.style.transform = "translateY(" + (dist - 70) + "px)"; }
+  }, { passive: true });
+  document.addEventListener("touchend", function () {
+    if (!pulling) return;
+    pulling = false;
+    if (dist >= 90) {
+      ptr.classList.add("spinning");
+      ptr.style.transform = "translateY(20px)";
+      setTimeout(function () { location.replace(location.pathname + "?v=" + Date.now()); }, 350);
+    } else {
+      ptr.style.transform = "translateY(-70px)";
+    }
+  });
+})();
+</script>
 
 <div id="splash" aria-hidden="true">
   <img src="icon-512.png" alt="">
