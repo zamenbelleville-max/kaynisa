@@ -98,6 +98,15 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
 #ptr .spin { width:18px; height:18px; border:2px solid #B99A65; border-top-color:transparent; border-radius:50%; }
 #ptr.spinning .spin { animation:ptrrot .8s linear infinite; }
 @keyframes ptrrot { to { transform:rotate(360deg); } }
+
+/* Panneau du questionnaire : lisible sur le fond floral */
+#quiz { background:rgba(23,23,23,.92); color:#F6F1E8; border-radius:20px; padding:22px 18px 18px; box-shadow:0 6px 24px rgba(0,0,0,.18); }
+#quiz .label { color:rgba(246,241,232,.72); }
+#quiz .bar { background:rgba(246,241,232,.2); }
+#quiz .opt { color:#F6F1E8; border-color:#B99A65; background:transparent; }
+#quiz .opt[aria-pressed="true"] { background:#D8B9B8; color:#171717; border-color:#D8B9B8; }
+#quiz #back { color:rgba(246,241,232,.72) !important; }
+#quiz h2 { color:#F6F1E8; }
 </style>
 
 
