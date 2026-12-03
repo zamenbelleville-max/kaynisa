@@ -86,6 +86,14 @@ Mise en place, une seule fois, en mode test :
 
 Passer en paiement réel (clé `sk_live_…`) seulement après avoir publié les mentions légales, les conditions de vente, la politique de livraison et le droit de rétractation, et une fois le compte Stripe vérifié.
 
+## Catalogues (lecteur intégré)
+
+- Le lecteur de l'appli affiche des images, une par page, dans `catalogues/<nom>/` : `p-01.jpg`, `p-02.jpg`, etc.
+- Chaque catalogue est déclaré dans `CATALOGUES` (index.html) : titre, dossier, nombre de pages.
+- Le lien de la carte s'écrit : `href="#" data-cat="<nom>"`. Les catalogues sans dossier gardent leur lien Chogan.
+- Pour convertir un PDF en pages : `pdftoppm -jpeg -jpegopt quality=75 -scale-to-x 1000 -scale-to-y -1 fichier.pdf catalogues/<nom>/p`
+- Sur le téléphone : glisser pour changer de page, toucher le bord droit ou gauche, croix pour fermer.
+
 ## Mise en ligne
 
 Branche `main` : GitHub Pages publie en une à deux minutes. Sur le téléphone, tirer vers le bas en haut de la page charge la dernière version.

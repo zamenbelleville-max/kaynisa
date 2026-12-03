@@ -106,6 +106,14 @@ body.has-bar main{padding-bottom:110px}
 #panierBar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;width:calc(100% - 24px);background:var(--or);color:#171717;border:0;padding:14px 16px;border-radius:2px;font:500 .92rem Montserrat,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;text-align:center}
 #toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 72px);z-index:45;background:#202020;color:#F6F1E8;border:1px solid var(--or);padding:12px 16px;border-radius:2px;font-size:.88rem;max-width:90%;text-align:center}
 
+
+#viewer{position:fixed;inset:0;z-index:70;background:#0c0c0c;overflow:hidden}
+#viewer.hide{display:none}
+#vStage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#vImg{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#vClose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(185,154,101,.7);background:rgba(23,23,23,.7);color:#F6F1E8;font:300 26px/1 Montserrat,sans-serif;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
+#vCount{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);z-index:2;font-size:.75rem;letter-spacing:.12em;color:#B99A65;background:rgba(23,23,23,.7);padding:5px 12px;border-radius:14px;opacity:0;transition:opacity .35s ease;pointer-events:none;white-space:nowrap}
+#vCount.show{opacity:1}
 </style></head><body>
 <div id="splash" aria-hidden="true"><img src="photos/bio/logo.png" alt=""></div>
 <div id="ptr" aria-hidden="true"><div class="spin"></div></div>
@@ -137,7 +145,7 @@ body.has-bar main{padding-bottom:110px}
 <section class="sec" style="margin-top:22px">
 <div class="cat" id="parfums"><div class="ph" style="background-image:url(photos/bio/cat-parfums.jpg)"><h3>Parfums</h3><small>Olfazeta · Mythologik</small></div><div class="lks">
 <a class="lk gold" href="#" data-go="pq">Trouve ton parfum (questionnaire)</a>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1747924574_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Olfazeta</a>
+<a class="lk" href="#" data-cat="olfazeta">Catalogue Olfazeta</a>
 <a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1758177649_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Mythologik</a></div></div>
 
 <div class="cat" id="maquillage"><div class="ph" style="background-image:url(photos/bio/cat-maquillage.jpg)"><h3>Maquillage</h3><small>Moni Amori</small></div><div class="lks">
@@ -254,6 +262,11 @@ body.has-bar main{padding-bottom:110px}
 </section>
 
 </main>
+<div id="viewer" class="hide" role="dialog" aria-modal="true" aria-label="Catalogue">
+  <div id="vStage"><img id="vImg" alt=""></div>
+  <button id="vClose" type="button" aria-label="Fermer">×</button>
+  <div id="vCount" aria-live="polite"></div>
+</div>
 <script>
 var CONFIG={checkoutUrl:'',statsUrl:'https://script.google.com/macros/s/AKfycbwwrFYz7Z1_5XLJx6Hj7GQCrDAgRF4Q-RVC60Uk3VSTlKi5b1tt4LiZGrAS91OJDCZD/exec',instagramUrl:'https://www.instagram.com/k.a.y.n.i.s.a',whatsappGroup:'https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&p=i&iam=2',snapchatUrl:'https://www.snapchat.com/add/kkaynisa'};
 var DATA=[["001","Paco Rabanne","One Million","H","std",35,18,11.9,["boise"]],["002","Armani","Acqua di Giò","H","std",35,18,11.9,["aromatique"]],["003","Dior","Fahrenheit","H","std",35,18,11.9,["aromatique","fougere"]],["004","D&G","The One","H","std",35,18,11.9,["boise","epice"]],["006","YSL","Opium","F","std",35,18,11.9,["oriental","epice"]],["007","Dior","J’adore","F","std",35,18,11.9,["floral","fruite"]],["010","Thierry Mugler","Alien","F","std",35,18,11.9,["oriental","boise"]],["011","D&G","Light Blue","F","std",35,18,11.9,["floral","fruite"]],["012","Dior","Eau Sauvage","H","std",35,18,11.9,["citrus","aromatique"]],["014","YSL","Manifesto","F","std",35,18,11.9,["oriental","floral"]],["015","Laura Biagiotti","Roma Uomo","H","std",35,18,11.9,["oriental","boise"]],["016","JP Gaultier","Le Mâle","H","std",35,18,11.9,["oriental","fougere"]],["018","Cartier","Déclaration","H","std",35,18,11.9,["boise","floral","musque"]],["019","Paco Rabanne","Lady Million","F","std",35,18,11.9,["floral","fruite"]],["020","YSL","La Nuit de l’Homme","H","std",35,18,11.9,["boise","epice"]],["021","D&G","Light Blue","H","std",35,18,11.9,["citrus","aromatique"]],["022","Hermès","Terre d’Hermès","H","std",35,18,11.9,["boise","epice"]],["023","Dior","Hypnotic Poison","F","std",35,18,11.9,["oriental"]],["024","Chanel","Chanel N°5","F","std",35,18,11.9,[]],["025","Narciso Rodriguez","For Her","F","std",35,18,11.9,["floral","boise","musque"]],["026","Kenzo","Flower","F","std",35,18,11.9,[]],["027","Lancôme","Trésor","F","std",35,18,11.9,["oriental","floral"]],["028","Thierry Mugler","Angel","F","std",35,18,11.9,["oriental"]],["029","Issey Miyake","L’Eau d’Issey","F","std",35,18,11.9,["floral"]],["030","Paco Rabanne","Black XS","H","std",35,18,11.9,[]],["032","Viktor & Rolf","Spice Bomb","H","std",35,18,11.9,["boise","epice"]],["033","Armani","Black Code","H","std",35,18,11.9,["oriental","epice"]],["037","Bvlgari","Man","H","std",35,18,11.9,["oriental","boise"]],["038","Chanel","Bleu","H","std",35,18,11.9,["boise","aromatique"]],["039","Dior","Miss Dior Chérie","F","std",35,18,11.9,["chypre","fruite"]],["040","Lancôme","Hypnôse","F","std",35,18,11.9,["oriental"]],["042","Lancôme","La Vie est Belle","F","std",35,18,11.9,["floral","fruite"]],["044","Creed","Silver Mountain","M","lux",48,25.5,14.9,["aromatique"]],["047","Versace","Crystal Noir","F","std",35,18,11.9,["oriental","floral"]],["048","Chanel","Allure Homme","H","std",35,18,11.9,["oriental","boise"]],["049","D&G","Dolce","F","std",35,18,11.9,["floral"]],["051","Chanel","Coco Mademoiselle","F","std",35,18,11.9,["oriental","floral"]],["052","Cartier","Pasha 150","H","std",35,18,11.9,["boise","aromatique"]],["053","Narciso Rodriguez","Narciso","F","std",35,18,11.9,["floral","boise","musque"]],["054","Tom Ford","Black Orchid","M","std",35,18,11.9,["oriental","floral"]],["055","YSL","Black Opium","F","std",35,18,11.9,["cuir"]],["056","Givenchy","Ange ou Démon","F","std",35,18,11.9,["oriental","floral"]],["057","Bvlgari","Omnia Amethyste","F","std",35,18,11.9,["floral","boise","musque"]],["061","Paco Rabanne","Invictus","H","std",35,18,11.9,["boise"]],["062","D&G","Intenso","H","std",35,18,11.9,["boise","aromatique"]],["064","Bvlgari","Omnia Indian Garnet","F","std",35,18,11.9,["oriental","floral"]],["067","Paco Rabanne","Olympéa","F","std",35,18,11.9,["oriental","floral"]],["068","Creed","Aventus","H","lux",57,29.5,17.9,["chypre","fruite"]],["069","Profumum Roma","Acqua di Sale","H","std",35,18,11.9,["aromatique"]],["070","D&G","The One","F","std",35,18,11.9,[]],["071","Chanel","Allure","F","std",35,18,11.9,["floral"]],["072","Reminiscence","Patchouli","M","std",35,18,11.9,["oriental","boise"]],["073","Creed","Himalaya","M","lux",48,25.5,14.9,["oriental","boise"]],["074","Nasomatto","Black Afgano","H","lxy",52,0,19.9,["boise","aromatique"]],["075","Clive Christian","X for Men","H","lxy",52,0,19.9,["oriental","fougere"]],["076","Armani","Acqua di Gioia","F","std",35,18,11.9,["floral"]],["079","YSL","Myslf","H","std",35,18,11.9,[]],["080","Armani","Sì","F","std",35,18,11.9,["chypre","fruite"]],["081","JP Gaultier","Classique Essence","F","std",35,18,11.9,["cuir","floral"]],["082","Ferragamo","Signorina","F","std",35,18,11.9,["floral","fruite"]],["084","Versace","Dylan Blue","H","std",35,18,11.9,["aromatique","fougere"]],["085","Chanel","Chance","F","std",35,18,11.9,["chypre","floral"]],["086","Mont Blanc","Legend","H","std",35,18,11.9,["aromatique","fougere"]],["087","Azzaro","Wanted","H","std",35,18,11.9,["boise","epice"]],["088","Bvlgari","Man in Black","H","std",35,18,11.9,["oriental","floral"]],["089","YSL","Mon Paris","F","std",35,18,11.9,["chypre","fruite"]],["090","Dior","Poison Girl","F","std",35,18,11.9,["oriental"]],["091","Azzaro","Chrome","H","std",35,18,11.9,["citrus","aromatique"]],["093","Creed","Aventus for Her","F","lux",57,29.5,17.9,["chypre","fruite"]],["094","Dior","Sauvage","H","lux",48,25.5,14.9,["aromatique","fougere"]],["096","Chanel","Gabrielle","F","std",35,18,11.9,["floral"]],["097","Ferragamo","Amo","F","std",35,18,11.9,["oriental","floral"]],["098","Dior","Joy","F","std",35,18,11.9,["floral","boise","musque"]],["099","Tom Ford","Mandarino di Amalfi","M","lux",45,23.5,13.9,["citrus","aromatique"]],["100","Montale","White Aoud","M","std",35,18,11.9,["floral","boise","musque"]],["101","D&G","Velvet Amber Skin","M","lxy",52,0,19.9,["oriental"]],["102","D&G","Velvet Amber Sun","M","lxy",52,0,19.9,["oriental","boise"]],["105","Montale","Intense Café","M","std",35,18,11.9,["oriental"]],["106","Tom Ford","Fucking Fabulous","M","lxy",52,0,19.9,["cuir"]],["109","Dior","J’adore L’Or","F","lxy",52,0,19.9,["oriental","floral"]],["110","Tiziana Terenzi","Kirké","M","lux",48,25.5,14.9,["chypre","fruite"]],["111","Tom Ford","Lost Cherry","M","lxy",52,0,19.9,["oriental","floral"]],["112","Tom Ford","Neroli Portofino","M","lxy",52,0,19.9,["citrus","aromatique"]],["113","Louis Vuitton","Sur la Route","H","lux",57,29.5,17.9,["citrus","aromatique"]],["114","Louis Vuitton","Ombre Nomade","M","lux",48,25.5,14.9,["oriental","boise"]],["115","Lancôme","Idôle","F","std",35,18,11.9,["chypre","floral"]],["116","Cacharel","Yes I Am","F","std",35,18,11.9,["oriental","floral"]],["117","Tom Ford","Tobacco Vanille","M","lxy",52,0,19.9,["oriental","epice"]],["118","Maison F. Kurkdjian","Baccarat Rouge 540","M","lxy",52,0,19.9,["oriental","floral"]],["119","JP Gaultier","Scandal","F","std",35,18,11.9,["chypre","floral"]],["120","Guerlain","La Petite Robe Noire","F","std",35,18,11.9,["oriental"]],["121","Givenchy","L’Interdit","F","std",35,18,11.9,["oriental","floral"]],["122","YSL","Libre","F","lux",48,25.5,14.9,["oriental","fougere"]],["123","Kilian","Good Girl Gone Bad","F","lxy",52,0,19.9,["floral","fruite"]],["124","Morph","Zeta","M","lxy",52,0,19.9,["oriental"]],["125","Tom Ford","Sole di Positano Acqua","M","lxy",52,0,19.9,["citrus"]],["126","Tom Ford","Soleil Blanc","M","lxy",52,0,19.9,["oriental","floral"]],["127","Tom Ford","Oud Wood","M","lxy",52,0,19.9,["oriental","boise"]],["128","Tom Ford","Vanille Fatale","M","lxy",52,0,19.9,["oriental"]],["129","Xerjoff","Erba Pura","M","lxy",52,0,19.9,["oriental"]],["130","Orto Parisi","Megamare","M","lxy",65,0,22.9,["aromatique"]],["131","Carolina Herrera","Good Girl","F","lux",48,25.5,14.9,["oriental","floral"]],["132","Armani","My Way","F","lux",45,23.5,13.9,["oriental","floral"]],["133","Prada","Paradoxe","F","std",35,18,11.9,["oriental","floral"]],["134","Tom Ford","Bitter Peach","M","lxy",52,0,19.9,["oriental"]],["135","Dior","Bois d’Argent","M","lux",57,29.5,17.9,["musque"]],["136","Dior","Dior Homme Intense","H","lux",45,23.5,13.9,["boise","floral","musque"]],["137","Xerjoff","XJ 1861 Naxos","M","lxy",52,0,19.9,["citrus"]],["138","Ojar","Wood Whisper","M","lxy",52,0,19.9,["boise"]],["139","Louis Vuitton","Les Sables Roses","M","lxy",65,0,22.9,["oriental","floral"]],["140","Versace","Éros","H","std",35,18,11.9,["aromatique","fougere"]],["141","The Spirit of Dubai","Turath","M","lxy",65,0,22.9,["oriental","boise"]],["142","Tom Ford","Ombre Leather","M","lux",57,29.5,17.9,["cuir"]],["143","Matière Première","Vanilla Powder","M","lxy",52,0,19.9,["boise"]],["144","Giardini di Toscana","Bianco Latte","M","lxy",52,0,19.9,[]],["145","D&G","Devotion","F","std",35,18,11.9,[]],["146","Pierre Balmain","Rouge","M","lxy",65,0,22.9,[]],["147","Hugo Boss","Boss Bottled Absolu","H","std",35,18,11.9,[]],["148","Burberry","Goddess","F","std",35,18,11.9,[]],["150","Hugo Boss","Hugo","H","std",35,18,11.9,[]],["151","Gucci","Guilty","F","std",35,18,11.9,[]],["152","Gucci","Guilty","H","std",35,18,11.9,[]],["153","Chloé","Chloé","F","std",35,18,11.9,[]],["154","Chloé","Love Chloé","F","std",35,18,11.9,[]],["155","Calvin Klein","CK One","M","std",35,18,11.9,[]],["156","Hugo Boss","Hugo","F","std",35,18,11.9,[]],["157","Hugo Boss","The Scent","H","std",35,18,11.9,[]],["158","Gucci","Flora","F","std",35,18,11.9,[]],["159","Burberry","Burberry for Women","F","std",35,18,11.9,[]],["160","Burberry","Burberry for Men","H","std",35,18,11.9,[]],["161","Valentino","Born in Roma Intense","F","std",35,18,11.9,[]],["162","Valentino","Born in Roma Intense","H","std",35,18,11.9,[]],["163","Miu Miu","Mutine","F","lux",45,23.5,13.9,[]],["164","Prada","Paradigme","H","lux",45,23.5,13.9,[]]]; /* [code,marque,nom,genre,gamme,p70,p30,p15,familles] */
@@ -646,12 +659,70 @@ majPanier();
 setTimeout(function(){ $("splash").classList.add("gone"); },1800);
 (function(){
   var startY=0,pulling=false,dist=0,ptr=document.getElementById("ptr");
-  document.addEventListener("touchstart",function(e){ if(window.scrollY<=0){ startY=e.touches[0].clientY; pulling=true; dist=0; } },{passive:true});
+  document.addEventListener("touchstart",function(e){ if(window.scrollY<=0 && $("viewer").classList.contains("hide")){ startY=e.touches[0].clientY; pulling=true; dist=0; } },{passive:true});
   document.addEventListener("touchmove",function(e){ if(!pulling) return; var d=e.touches[0].clientY-startY; if(d>0){ dist=Math.min(d,120); ptr.style.transform="translateY("+(dist-70)+"px)"; } },{passive:true});
   document.addEventListener("touchend",function(){ if(!pulling) return; pulling=false;
     if(dist>=90){ ptr.classList.add("spinning"); ptr.style.transform="translateY(20px)"; setTimeout(function(){ location.replace(location.pathname+"?v="+Date.now()); },350); }
     else { ptr.style.transform="translateY(-70px)"; } });
 })();
 
+</script>
+<script>
+// ===== Catalogues : lecteur intégré (plein écran, sans son, sans barres) =====
+var CATALOGUES = {
+  olfazeta: { titre: "Olfazeta", dossier: "catalogues/olfazeta", pages: 44 }
+};
+var VUE = { cat: null, i: 1, x0: 0, drag: false, t: null };
+function pagePad(n, w) { var s = String(n); while (s.length < w) s = "0" + s; return s; }
+function urlPage(c, n) { return c.dossier + "/p-" + pagePad(n, String(c.pages).length) + ".jpg"; }
+function montrer(n) {
+  var c = VUE.cat;
+  if (!c) return;
+  VUE.i = Math.max(1, Math.min(c.pages, n));
+  $("vImg").src = urlPage(c, VUE.i);
+  $("vImg").alt = c.titre + ", page " + VUE.i;
+  var cnt = $("vCount");
+  cnt.textContent = VUE.i + " / " + c.pages;
+  cnt.classList.add("show");
+  clearTimeout(VUE.t);
+  VUE.t = setTimeout(function () { cnt.classList.remove("show"); }, 1200);
+  [VUE.i - 1, VUE.i + 1].forEach(function (k) {
+    if (k >= 1 && k <= c.pages) { var im = new Image(); im.src = urlPage(c, k); }
+  });
+}
+function ouvrir(id) {
+  if (!CATALOGUES[id]) return;
+  VUE.cat = CATALOGUES[id];
+  $("viewer").classList.remove("hide");
+  montrer(1);
+}
+function fermer() {
+  $("viewer").classList.add("hide");
+  $("vImg").removeAttribute("src");
+  VUE.cat = null;
+}
+function lectureOuverte() { return !$("viewer").classList.contains("hide"); }
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("[data-cat]");
+  if (a) { e.preventDefault(); ouvrir(a.getAttribute("data-cat")); }
+});
+$("vClose").onclick = fermer;
+var VSTAGE = $("vStage");
+VSTAGE.addEventListener("pointerdown", function (e) { VUE.x0 = e.clientX; VUE.drag = true; });
+VSTAGE.addEventListener("pointercancel", function () { VUE.drag = false; });
+VSTAGE.addEventListener("pointerup", function (e) {
+  if (!VUE.drag) return;
+  VUE.drag = false;
+  var dx = e.clientX - VUE.x0, w = window.innerWidth;
+  if (Math.abs(dx) > 40) { montrer(VUE.i + (dx < 0 ? 1 : -1)); return; }
+  if (e.clientX < w * 0.3) montrer(VUE.i - 1);
+  else if (e.clientX > w * 0.7) montrer(VUE.i + 1);
+});
+document.addEventListener("keydown", function (e) {
+  if (!lectureOuverte()) return;
+  if (e.key === "ArrowRight") montrer(VUE.i + 1);
+  else if (e.key === "ArrowLeft") montrer(VUE.i - 1);
+  else if (e.key === "Escape") fermer();
+});
 </script>
 </body></html>
