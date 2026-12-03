@@ -113,6 +113,23 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
 .ig svg { width:20px; height:20px; }
 .ig:hover, .ig:focus-visible { background:var(--rose); color:var(--noir); border-color:var(--rose); }
 .last { cursor:pointer; }
+
+/* Espace administrateur */
+#admin .kpis { display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:14px; }
+#admin .kpi { border:1px solid var(--line); border-radius:14px; padding:12px 10px; text-align:center; }
+#admin .kpi b { display:block; font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:22px; color:var(--dore); }
+#admin .kpi span { font-size:11px; color:var(--muted); }
+.pie { width:150px; height:150px; border-radius:50%; margin:0 auto; border:1px solid var(--line); }
+.legend { margin-top:12px; }
+.legend div { display:flex; align-items:center; gap:8px; font-size:14px; padding:3px 0; }
+.legend i { width:12px; height:12px; border-radius:3px; display:inline-block; }
+.legend em { margin-left:auto; font-style:normal; color:var(--dore); font-variant-numeric:tabular-nums; }
+.bar { height:10px; background:var(--line); border-radius:999px; overflow:hidden; margin:4px 0 12px; }
+.bar > i { display:block; height:100%; background:var(--dore); border-radius:999px; }
+.bar.low > i { background:var(--rose); }
+.row-lbl { display:flex; justify-content:space-between; font-size:14px; }
+.row-lbl em { font-style:normal; color:var(--dore); font-variant-numeric:tabular-nums; }
+.adm-btn { border:none; background:none; color:var(--muted); font-size:12px; padding:14px 0 4px; min-height:0; text-decoration:underline; margin-top:auto; }
 </style>
 
 
@@ -160,6 +177,7 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
     <h1>Quel parfum vous révèle&nbsp;?</h1>
     <p class="note" style="font-size:15px">Cinq questions, une minute. Recevez une sélection de parfums qui vous ressemble.</p>
     <button class="primary" id="start">Commencer</button>
+    <button id="adminOpen" class="adm-btn">Espace gestion</button>
     <div id="last" class="card last hidden"><div class="label">Votre dernier résultat</div><div class="name" id="lastname"></div><div class="note">Revoir la sélection →</div></div>
   </section>
 
@@ -186,6 +204,34 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
       <button id="again" style="border:none">Refaire le quiz</button>
     </div>
     <p class="note" style="margin-top:18px">Parfums inspirés de senteurs connues du marché. Les marques citées ne sont mentionnées qu'à titre descriptif.</p>
+  </section>
+
+  <section id="admin" class="hidden" style="margin-top:24px">
+    <button id="adminBack" class="note" style="border:none;background:none;padding:0;min-height:0;color:var(--muted)">← Accueil</button>
+    <div id="adminLogin" class="stack" style="margin-top:22px">
+      <div class="label">Espace gestion</div>
+      <h2 style="font-size:26px">Mot de passe</h2>
+      <input id="adminPass" type="password" autocomplete="current-password" style="font:inherit;padding:14px;border-radius:12px;border:1px solid var(--dore);background:transparent;color:var(--fg)">
+      <button class="primary" id="adminGo">Entrer</button>
+      <p id="adminErr" class="note" style="color:var(--rose)"></p>
+    </div>
+    <div id="adminDash" class="hidden">
+      <div class="label">Tableau de bord</div>
+      <h2 style="font-size:28px;margin-top:4px">Ce qui plaît</h2>
+      <div class="kpis" id="kpis"></div>
+      <div class="hairline"></div>
+      <div class="label">Familles en tête des résultats</div>
+      <div id="famPie" class="pie" style="margin-top:14px"></div>
+      <div id="famLegend" class="legend"></div>
+      <div class="hairline"></div>
+      <div class="label">À mettre en valeur</div>
+      <div id="top" style="margin-top:10px"></div>
+      <div class="hairline"></div>
+      <div class="label">Ce qui marche le moins</div>
+      <div id="low" style="margin-top:10px"></div>
+      <p class="note" style="margin-top:14px">Taux = fiches ouvertes divisées par les affichages du parfum dans une sélection. Seuls les parfums affichés au moins 3 fois sont classés.</p>
+      <button id="adminOut" class="note" style="border:none;background:none;padding:0;margin-top:18px;min-height:0;color:var(--muted);text-decoration:underline">Se déconnecter</button>
+    </div>
   </section>
 
   <section id="detail" class="hidden" style="margin-top:24px">
@@ -275,7 +321,7 @@ let lastRanked = [];
 let lastDecouverte = false;
 
 function show(id) {
-  ["home", "quiz", "result", "detail"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  ["home", "quiz", "result", "detail", "admin"].forEach(s => $(s).classList.toggle("hidden", s !== id));
   window.scrollTo(0, 0);
 }
 
@@ -424,6 +470,80 @@ $("ighead").href = CONFIG.instagramUrl;
     $("last").onclick = () => renderResult(last);
   }
 })();
+
+// ===== Espace administrateur =====
+const PIE_COLORS = ["#171717", "#B99A65", "#D8B9B8", "#6b5a43", "#8c8577", "#c9b58f", "#4a4a4a"];
+
+async function fetchStats(key) {
+  const r = await fetch(CONFIG.statsUrl + "?action=stats&key=" + encodeURIComponent(key));
+  const j = await r.json();
+  if (j.error) throw new Error("forbidden");
+  return j;
+}
+
+async function openAdmin(key) {
+  show("admin");
+  $("adminLogin").classList.remove("hidden");
+  $("adminDash").classList.add("hidden");
+  if (!CONFIG.statsUrl) { $("adminErr").textContent = "Mesures non configurées (statsUrl)."; return; }
+  try {
+    const s = await fetchStats(key);
+    sessionStorage.setItem("kaynisa_admin", key);
+    $("adminLogin").classList.add("hidden");
+    $("adminDash").classList.remove("hidden");
+    renderAdmin(s);
+  } catch (e) {
+    sessionStorage.removeItem("kaynisa_admin");
+    $("adminErr").textContent = "Mot de passe incorrect, ou données indisponibles.";
+  }
+}
+
+function renderAdmin(s) {
+  const total = s.resultats || 0;
+  const fiches = Object.values(s.fiches || {}).reduce((a, b) => a + b, 0);
+  const pct = (n, base) => base ? Math.round(n * 100 / base) : 0;
+  $("kpis").innerHTML = `
+    <div class="kpi"><b>${total}</b><span>résultats</span></div>
+    <div class="kpi"><b>${pct(s.decouverte || 0, total)} %</b><span>« ne connais pas »</span></div>
+    <div class="kpi"><b>${fiches}</b><span>fiches ouvertes</span></div>`;
+
+  // Familles : répartition en camembert
+  const fams = Object.entries(s.familles || {}).sort((a, b) => b[1] - a[1]);
+  const sum = fams.reduce((a, [, n]) => a + n, 0);
+  let acc = 0, stops = [];
+  const legend = fams.map(([f, n], i) => {
+    const start = acc, share = sum ? (n * 100 / sum) : 0;
+    acc += share;
+    const col = PIE_COLORS[i % PIE_COLORS.length];
+    stops.push(`${col} ${start}% ${acc}%`);
+    return `<div><i style="background:${col}"></i><span>${f}</span><em>${Math.round(share)} %</em></div>`;
+  });
+  $("famPie").style.background = sum ? `conic-gradient(${stops.join(",")})` : "var(--line)";
+  $("famLegend").innerHTML = legend.join("") || '<div class="note">Pas encore de données.</div>';
+
+  // Parfums : taux d'ouverture (fiches / affichages), au moins 3 affichages
+  const rows = Object.keys(s.affiches || {}).map(code => {
+    const aff = s.affiches[code], fic = (s.fiches || {})[code] || 0;
+    const p = getProduct(code);
+    return { code, nom: p ? p.nom : code, aff, fic, taux: Math.round(fic * 100 / aff) };
+  }).filter(r => r.aff >= 3).sort((a, b) => b.taux - a.taux || b.aff - a.aff);
+
+  const row = (r, low) => `
+    <div class="row-lbl"><span>${r.nom}</span><em>${r.taux} %</em></div>
+    <div class="bar ${low ? "low" : ""}"><i style="width:${Math.min(r.taux, 100)}%"></i></div>`;
+  $("top").innerHTML = rows.slice(0, 5).map(r => row(r, false)).join("") || '<div class="note">Pas encore assez de données (3 affichages minimum).</div>';
+  $("low").innerHTML = rows.slice(-5).reverse().map(r => row(r, true)).join("") || '<div class="note">Pas encore assez de données.</div>';
+}
+
+$("adminOpen").onclick = () => {
+  const k = sessionStorage.getItem("kaynisa_admin");
+  if (k) openAdmin(k); else { $("adminErr").textContent = ""; show("admin"); $("adminLogin").classList.remove("hidden"); $("adminDash").classList.add("hidden"); }
+};
+$("adminGo").onclick = () => openAdmin($("adminPass").value.trim());
+$("adminPass").addEventListener("keydown", e => { if (e.key === "Enter") openAdmin($("adminPass").value.trim()); });
+$("adminBack").onclick = () => show("home");
+$("adminOut").onclick = () => { sessionStorage.removeItem("kaynisa_admin"); $("adminPass").value = ""; show("home"); };
+
 $("start").onclick = () => { answers = []; idx = 0; renderQuestion(); show("quiz"); };
 $("back").onclick = () => { if (idx > 0) { idx--; renderQuestion(); } };
 $("again").onclick = () => { show("home"); };

@@ -22,27 +22,64 @@ Dans `index.html`, bloc `CONFIG` (en haut du script) :
 
 Le dernier résultat est gardé sur le téléphone du client (sur l'accueil, « Votre dernier résultat »).
 
-## Mesurer ce qui se vend
+## Mesurer ce qui se vend (espace administrateur)
 
-Les mesures ne contiennent aucune donnée personnelle : la date, le type d'événement (`resultat` ou `fiche`), la famille, les codes produits, et si le client a choisi « je ne connais pas encore ».
+Les mesures sont anonymes : date, type d'événement (`resultat` ou `fiche`), famille, codes produits, et « je ne connais pas encore ». Aucun nom ni coordonnée n'est collecté.
 
-Pour les recevoir dans un tableur Google (à faire une fois, avec votre compte Google) :
+Le bouton **Espace gestion** est tout en bas de l'accueil, en petit. Il demande un mot de passe. Les chiffres s'affichent seulement si le mot de passe est juste : c'est votre script Google qui le vérifie, pas la page.
 
-1. Créez une feuille Google Sheets.
-2. Menu **Extensions > Apps Script**, collez ce code, puis **Déployer > Nouveau déploiement > Application web** (accès : « Tout le monde »).
-3. Copiez l'adresse obtenue dans `statsUrl`.
+Mise en place, une seule fois (avec votre compte Google) :
+
+1. Créez une feuille Google Sheets, nommée librement.
+2. Menu **Extensions > Apps Script**. Supprimez le contenu existant, collez le code ci-dessous.
+3. Menu **Paramètres du projet** (roue dentée) > **Propriétés du script** > **Ajouter** : nom `ADMIN_PASSWORD`, valeur : votre mot de passe administrateur.
+4. **Déployer > Nouveau déploiement > Application web** : exécuter en tant que vous, accès « Tout le monde ». Copiez l'adresse qui se termine par `/exec`.
+5. Collez cette adresse dans `statsUrl` (bloc `CONFIG` de `index.html`).
+
+Si vous modifiez le code plus tard : **Déployer > Gérer les déploiements > Modifier > Nouvelle version**.
 
 ```javascript
+var SHEET = "Mesures";
+
 function doPost(e) {
-  var ss = SpreadsheetApp.getActive();
-  var s = ss.getSheetByName("Mesures") || ss.insertSheet("Mesures");
+  var s = getSheet_();
   var d = JSON.parse(e.postData.contents);
   s.appendRow([d.date, d.event, d.famille || "", d.codes || d.code || "", d.decouverte ? "oui" : "non", d.nom || ""]);
-  return ContentService.createTextOutput("ok");
+  return json_({ ok: true });
+}
+
+function doGet(e) {
+  var pass = PropertiesService.getScriptProperties().getProperty("ADMIN_PASSWORD");
+  if (!pass || !e.parameter.key || e.parameter.key !== pass) return json_({ error: "forbidden" });
+  var rows = getSheet_().getDataRange().getValues().slice(1);
+  var out = { resultats: 0, decouverte: 0, familles: {}, affiches: {}, fiches: {}, fiche_nom: {} };
+  rows.forEach(function (r) {
+    if (r[1] === "resultat") {
+      out.resultats++;
+      if (r[4] === "oui") out.decouverte++;
+      if (r[2]) out.familles[r[2]] = (out.familles[r[2]] || 0) + 1;
+      String(r[3]).split(",").forEach(function (c) { if (c) out.affiches[c] = (out.affiches[c] || 0) + 1; });
+    }
+    if (r[1] === "fiche") {
+      var c = String(r[3]);
+      out.fiches[c] = (out.fiches[c] || 0) + 1;
+      out.fiche_nom[c] = r[5];
+    }
+  });
+  return json_(out);
+}
+
+function getSheet_() {
+  var ss = SpreadsheetApp.getActive();
+  return ss.getSheetByName(SHEET) || ss.insertSheet(SHEET);
+}
+
+function json_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 ```
 
-Dans la feuille, un tableau croisé dynamique par `famille` et par `nom` donne les familles et les parfums qui ressortent le plus.
+Pour changer de mot de passe : modifiez la propriété `ADMIN_PASSWORD`, pas le code.
 
 ## Photos des parfums
 
