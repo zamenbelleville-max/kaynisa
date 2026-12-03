@@ -91,6 +91,10 @@ Les noms de gammes et les descriptions viennent des emballages photographiés, d
 
 Les photos de routine et de gamme sont dans le dossier `photos/` (une photo par type de peau, plus les gammes bébé et Peptilux). Elles sont affichées en tête de la routine.
 
+## Photos des soins
+
+Une photo par soin, dans `photos/produits/` (nom du fichier = identifiant du soin). Elles sont découpées à la main dans les panneaux du Drive : fonds et bords peuvent être approximatifs, et certaines crèmes montrent la boîte avec le pot. À remplacer par vos photos quand vous les aurez. Ces images viennent des fournisseurs : vérifiez que vous avez le droit de les publier.
+
 ## Photos des parfums
 
 Pas encore de photo par parfum. Quand vous en aurez, ajoutez un champ `photo` à chaque parfum du tableau `PRODUCTS` (adresse de l'image) et affichez-le dans la fiche.
