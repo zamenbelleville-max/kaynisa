@@ -140,6 +140,19 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
 .soc.ig { background:linear-gradient(45deg,#F9CE34,#EE2A7B 50%,#6228D7); }
 .soc.wa { background:#25D366; }
 .soc.sc { background:#FFFC00; }
+
+/* Accueil : grand nom, logo, deux choix, icônes plus grandes */
+.home { display:flex; flex-direction:column; align-items:center; text-align:center; margin-top:28px; }
+.wordmark { font-family:"Playfair Display",Georgia,serif; font-weight:500; font-size:44px; letter-spacing:.22em; color:var(--fg); margin-top:8px; }
+.home-logo { width:168px; height:168px; border-radius:50%; margin-top:18px; border:1px solid var(--dore); }
+.home-tag { font-size:13px; letter-spacing:.06em; color:var(--muted); margin:12px 0 0; }
+.choices { width:100%; display:flex; flex-direction:column; gap:14px; margin-top:28px; }
+.choice { width:100%; min-height:64px; font-size:18px; letter-spacing:.03em; border-radius:999px; background:var(--fg); color:var(--bg); border:1px solid var(--fg); }
+.choice.alt { background:transparent; color:var(--fg); border:1px solid var(--dore); }
+.home .card.last { width:100%; text-align:left; margin-top:18px; }
+.social { gap:24px; margin-top:30px; }
+.soc { width:68px; height:68px; border-radius:20px; }
+.soc svg { width:36px; height:36px; }
 </style>
 
 
@@ -174,7 +187,7 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
 </div>
 
 <div class="wrap">
-  <header class="brand-head">
+  <header class="brand-head hidden" id="brandhead">
     <img src="icon-512.png" alt="Kaynisa">
     <div>
       <div class="label">Kaynisa</div>
@@ -182,14 +195,17 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
     </div>
   </header>
 
-  <section id="home" class="stack" style="margin-top:36px">
-    <h1>Quel parfum vous révèle&nbsp;?</h1>
-    <p class="note" style="font-size:15px">Cinq questions, une minute. Recevez une sélection de parfums qui vous ressemble.</p>
-    <button class="primary" id="start">Commencer</button>
-    <button id="startSoin" style="width:100%;background:transparent;color:var(--fg);border:1px solid var(--dore)">Soins beauté</button>
+  <section id="home" class="home">
+    <div class="wordmark">KAYNISA</div>
+    <img class="home-logo" src="icon-512.png" alt="Kaynisa">
+    <p class="home-tag">L'élégance laisse une empreinte.</p>
+    <div class="choices">
+      <button class="choice" id="start">Votre parfum</button>
+      <button class="choice alt" id="startSoin">Votre soin de beauté</button>
+    </div>
+    <div id="last" class="card last hidden"><div class="label">Votre dernier résultat</div><div class="name" id="lastname"></div><div class="note">Revoir la sélection →</div></div>
     <div class="social" id="social1"></div>
     <button id="adminOpen" class="adm-btn">Espace gestion</button>
-    <div id="last" class="card last hidden"><div class="label">Votre dernier résultat</div><div class="name" id="lastname"></div><div class="note">Revoir la sélection →</div></div>
   </section>
 
   <section id="quiz" class="hidden" style="margin-top:28px">
@@ -350,6 +366,7 @@ let lastDecouverte = false;
 
 function show(id) {
   ["home", "quiz", "result", "detail", "admin", "soinres"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+  $("brandhead").classList.toggle("hidden", id === "home");
   window.scrollTo(0, 0);
 }
 
