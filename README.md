@@ -81,6 +81,14 @@ function json_(o) {
 
 Pour changer de mot de passe : modifiez la propriété `ADMIN_PASSWORD`, pas le code.
 
+## Soins beauté
+
+Section « Soins beauté » (bouton sous « Commencer ») : trois questions (type de peau, objectif, pour qui), puis la routine étape par étape avec le produit de chaque étape.
+
+Les produits sont dans le tableau `SOINS` (bloc script de `index.html`). Chaque produit indique sa gamme, son étape (`demaquillant`, `nettoyant`, `gommage`, `masque`, `serum`, `contour`, `creme`, `corps`, `cheveux`), les types de peau et les objectifs concernés, et le public (`femme`, `homme`, `bebe`).
+
+Les noms de gammes et les descriptions viennent des emballages photographiés, dont la lecture automatique a parfois déformé les noms. À relire avant diffusion, y compris les allégations sur la peau, qui doivent rester dans les limites autorisées pour les cosmétiques.
+
 ## Photos des parfums
 
 Pas encore de photo par parfum. Quand vous en aurez, ajoutez un champ `photo` à chaque parfum du tableau `PRODUCTS` (adresse de l'image) et affichez-le dans la fiche.
