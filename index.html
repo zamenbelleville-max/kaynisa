@@ -160,7 +160,6 @@ body.has-bar main{padding-bottom:110px}
 <div class="social" id="social1"></div>
 <nav class="tabs" role="tablist" aria-label="Sections">
 <button class="tab" id="k-cat" role="tab" aria-controls="t-cat" aria-selected="true">Catalogues</button>
-<button class="tab" id="k-hist" role="tab" aria-controls="t-hist" aria-selected="false" tabindex="-1">Histoire</button>
 <button class="tab" id="k-rej" role="tab" aria-controls="t-rej" aria-selected="false" tabindex="-1">Rejoindre</button>
 </nav>
 <div id="t-cat" class="panel" role="tabpanel" aria-labelledby="k-cat">
@@ -171,15 +170,6 @@ body.has-bar main{padding-bottom:110px}
 <details class="rub"><summary><img class="thumb" src="photos/bio/cat-complements.jpg" alt=""><span><b>Compléments</b><small>Supple fit</small></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1762853389_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Supple fit – Minceur &amp; compléments</a></div><p class="note">Consulte un professionnel de santé avant toute cure. Les résultats varient selon les personnes.</p></details>
 <details class="rub"><summary><img class="thumb" src="photos/bio/cat-bougies.jpg" alt=""><span><b>Bougies &amp; ambiances</b></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760969025_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Parfums d’ambiance &amp; bougies</a></div></details>
 <details class="rub"><summary><span><b>Plus d’univers Chogan</b></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760953773_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Lunettes</a><a class="lk" href="https://acrobat.adobe.com/id/urn:aaid:sc:EU:bfddf9ca-592d-4967-99f4-c7da81c98b45" target="_blank" rel="noopener">Litaliani</a></div></details>
-</div>
-<div id="t-hist" class="panel" role="tabpanel" aria-labelledby="k-hist" hidden>
-<img class="ban" src="photos/bio/banner.jpg" alt="Une femme voilée, de dos, face au soleil levant">
-<div class="story">
-<p><strong>Une vie qui me ressemble, une liberté qui se construit.</strong></p>
-<p>Je suis la fondatrice de KAYNISA. Après plusieurs années dans le domaine du soin et de l’accompagnement, j’ai traversé une période de remise en question qui m’a poussée à revoir mes priorités. J’ai compris que je voulais construire un avenir différent : plus de liberté, d’indépendance et de possibilités.</p>
-<p>C’est ainsi qu’est née KAYNISA, une aventure entrepreneuriale autour du parfum, de la beauté et du bien-être, développée avec Chogan à la suite d’une belle rencontre.</p>
-<p>Aujourd’hui, mon ambition est de faire grandir mon activité, de m’épanouir personnellement et d’accompagner d’autres femmes à croire en elles et à oser entreprendre.</p>
-<p><strong>Ma mission :</strong> montrer aux femmes qu’il est possible de repartir de zéro, de révéler leur potentiel et de construire une vie qui leur ressemble. Plus qu’une marque, une ambition.</p></div>
 </div>
 <div id="t-rej" class="panel" role="tabpanel" aria-labelledby="k-rej" hidden>
 <div class="lks" style="padding:0"><a class="lk gold wa" href="https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c-.4 1-.2 2 .7 3.2 1 1.4 2.2 2.3 3.6 2.8 1 .3 1.6-.1 2-.7l.3-.8-1.7-.9-.6.6c-.3.2-1.5-.5-2.2-1.4-.5-.6-.7-1.2-.3-1.5l.4-.6-1-1.6z"/></svg><span>Rejoins les membres VIP<small>WhatsApp · Cercle KAYNISA · avant-premières et offres privées</small></span></span></a>
@@ -201,7 +191,7 @@ body.has-bar main{padding-bottom:110px}
 <section id="boutique" class="hide">
   <p class="tag">Boutique</p>
   <h2>Tous nos produits</h2>
-  <input id="bqSearch" type="search" placeholder="Rechercher un parfum, un soin…" autocomplete="off" style="margin-top:12px">
+  <input id="bqSearch" type="search" placeholder="Nom, marque ou n° (ex. 007)…" autocomplete="off" style="margin-top:12px">
   <div class="btns" style="margin:4px 0 6px"><button class="chip" data-bqcat="">Tout</button><button class="chip" data-bqcat="Parfum">Parfums</button><button class="chip" data-bqcat="Mythologik">Mythologik</button><button class="chip" data-bqcat="Soin">Soins</button></div>
   <p class="note" id="bqCount" style="margin:0 0 12px"></p>
   <div id="bqList"></div>
@@ -309,7 +299,7 @@ function buildBoutique() {
     if (p[4] !== "lxy") { if (p[5]) t.push(["70", p[5]]); if (p[6]) t.push(["30", p[6]]); }
     else if (p[5]) t.push(["50", p[5]]);
     if (p[7]) t.push(["15", p[7]]);
-    add({ key: "P" + p[0], cat: "Parfum", nom: p[2], marque: p[1],
+    add({ key: "P" + p[0], code: p[0], cat: "Parfum", nom: p[2], marque: p[1],
       sub: GN[p[3]] + (p[8].length ? " · " + p[8].map(function (f) { return FAM[f]; }).join(", ") : ""),
       sizes: t.map(function (x) { return { id: "P-" + p[0] + "-" + x[0], fmt: x[0] + " ml", cents: Math.round(x[1] * 100) }; }) });
   });
@@ -379,15 +369,19 @@ function chipsS(p) {
   return '<button class="chip gold" data-add="' + it.s.id + '">Ajouter au panier · ' + fmtEur(it.s.cents) + '</button>';
 }
 function renderBoutique() {
-  var q = norm($("bqSearch").value.trim()), box = $("bqList");
+  var brut = $("bqSearch").value.trim(), q = norm(brut), box = $("bqList");
+  var num = /^\d+$/.test(brut) ? String(parseInt(brut, 10)) : "";
   var list = BOUTIQUE.filter(function (p) {
-    return (!BQ_CAT || p.cat === BQ_CAT) && (!q || norm(p.nom + " " + p.marque + " " + p.sub).indexOf(q) > -1);
+    if (BQ_CAT && p.cat !== BQ_CAT) return false;
+    if (!q) return true;
+    if (num) return p.code !== undefined && String(parseInt(p.code, 10)) === num;
+    return norm(p.nom + " " + p.marque + " " + p.sub).indexOf(q) > -1;
   });
   box.innerHTML = "";
   list.forEach(function (p) {
     var d = document.createElement("div"); d.className = "card";
     d.innerHTML = '<div class="label"></div><div class="name"></div><div class="fam"></div><div class="btns" style="margin-top:8px"></div>';
-    d.querySelector(".label").textContent = p.cat;
+    d.querySelector(".label").textContent = p.cat + (p.code ? " · N° " + p.code : "");
     d.querySelector(".name").textContent = p.nom;
     d.querySelector(".fam").textContent = p.sub;
     var bt = d.querySelector(".btns");
