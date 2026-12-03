@@ -291,6 +291,8 @@ var MYTH = [["AFRODITE", "Afrodite"], ["ARTEMIDE", "Artemide"], ["MEDUSA", "Medu
 var ETAPE_LBL = { demaquillant: "Démaquillage", nettoyant: "Nettoyage", gommage: "Gommage", masque: "Masque", serum: "Sérum", contour: "Contour des yeux", creme: "Crème", corps: "Corps", cheveux: "Cheveux" };
 var BOUTIQUE = [], BYID = {};
 // Catalogue construit à partir de DATA (parfums), MYTH (Mythologik) et SOINS (soins avec prix)
+// Numéros affichés = numéros de la liste Kaynisa. Les codes internes (statistiques, paiement) ne changent pas.
+function numListe(c) { var m = { "006": "001", "021": "022", "067": "025" }; return m[c] || c; }
 function buildBoutique() {
   BOUTIQUE = []; BYID = {};
   function add(prod) { BOUTIQUE.push(prod); prod.sizes.forEach(function (s) { BYID[s.id] = { p: prod, s: s }; }); }
@@ -299,7 +301,7 @@ function buildBoutique() {
     if (p[4] !== "lxy") { if (p[5]) t.push(["70", p[5]]); if (p[6]) t.push(["30", p[6]]); }
     else if (p[5]) t.push(["50", p[5]]);
     if (p[7]) t.push(["15", p[7]]);
-    add({ key: "P" + p[0], code: p[0], cat: "Parfum", nom: p[2], marque: p[1],
+    add({ key: "P" + p[0], code: numListe(p[0]), cat: "Parfum", nom: p[2], marque: p[1],
       sub: GN[p[3]] + (p[8].length ? " · " + p[8].map(function (f) { return FAM[f]; }).join(", ") : ""),
       sizes: t.map(function (x) { return { id: "P-" + p[0] + "-" + x[0], fmt: x[0] + " ml", cents: Math.round(x[1] * 100) }; }) });
   });
@@ -458,7 +460,7 @@ function fin(){
  last={prof:prof,top:top,fm:fm,lab:ans[4].lab,pour:ans[0].lab};
  track("resultat",{famille:famKey?FAM[famKey]:prof,codes:top.map(function(p){return p[0]}).join(","),decouverte:false});
  var h='<div class="card"><p class="tag">Votre profil</p><h2>'+prof+'</h2><p>Voici ma sélection pour vous, pensée pour '+ans[0].lab+', en '+ans[4].lab+'.</p></div>';
- top.forEach(function(p){var pr=price(p,fm);h+='<div class="card"><div class="row"><span class="num">'+p[0]+'</span><span class="m"><strong>'+p[2]+'</strong><small>inspiré de '+p[1]+' · '+TN[p[4]]+'</small>'+p[8].map(function(f){return'<span class="fm">'+FAM[f]+'</span>'}).join("")+'</span><span class="pr">'+pr.l+'<br><strong>'+eur(pr.v)+'</strong></span></div><div class="btns">'+chipsP(p)+'</div></div>'});
+ top.forEach(function(p){var pr=price(p,fm);h+='<div class="card"><div class="row"><span class="num">'+numListe(p[0])+'</span><span class="m"><strong>'+p[2]+'</strong><small>inspiré de '+p[1]+' · '+TN[p[4]]+'</small>'+p[8].map(function(f){return'<span class="fm">'+FAM[f]+'</span>'}).join("")+'</span><span class="pr">'+pr.l+'<br><strong>'+eur(pr.v)+'</strong></span></div><div class="btns">'+chipsP(p)+'</div></div>'});
  h+='<div class="card"><h3>Recevoir mon conseil personnalisé</h3><p>Écrivez-moi en privé : je vous conseille, je vous détaille les formats et les prix, sans engagement.</p><label for="pre">Votre prénom (facultatif)</label><input id="pre" placeholder="Prénom"><button class="btn" id="cp">Copier mon message</button><a class="btn" id="wi" href="'+IG+'" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="'+SN+'" target="_blank" rel="noopener">Snapchat</a><a class="btn line hide" id="wa" target="_blank" rel="noopener">WhatsApp</a><p class="tag" id="ck" aria-live="polite"></p><p class="note">Copiez le message, puis ouvrez Instagram ou Snapchat et collez-le dans la discussion.</p></div><button class="btn line" id="again">Recommencer</button>';
  $("qbox").classList.add("hide");$("qres").innerHTML=h;$("qres").classList.remove("hide");
  if(CFG.whatsapp){$("wa").href=CFG.whatsapp;$("wa").classList.remove("hide")}
@@ -466,7 +468,7 @@ function fin(){
  $("again").onclick=function(){$("qres").classList.add("hide");$("qhome").classList.remove("hide")};
 }
 
-function msg(n){var l=last,ps=l.top.map(function(p){return p[0]+" "+p[2]+" ("+p[1]+")"}).join(", ");return"Bonjour KAYNISA ✦ "+(n?"Je m’appelle "+n+". ":"")+"Je viens de faire le questionnaire : mon profil est « "+l.prof+" », je cherche un parfum pour "+l.pour+", en "+l.lab+". Les parfums qui m’intriguent : "+ps+". Pouvez-vous me conseiller et me donner les prix ?"}
+function msg(n){var l=last,ps=l.top.map(function(p){return numListe(p[0])+" "+p[2]+" ("+p[1]+")"}).join(", ");return"Bonjour KAYNISA ✦ "+(n?"Je m’appelle "+n+". ":"")+"Je viens de faire le questionnaire : mon profil est « "+l.prof+" », je cherche un parfum pour "+l.pour+", en "+l.lab+". Les parfums qui m’intriguent : "+ps+". Pouvez-vous me conseiller et me donner les prix ?"}
 function cp(t,id,ok){try{navigator.clipboard.writeText(t).then(function(){$(id).textContent=ok},function(){$(id).textContent=t})}catch(e){$(id).textContent=t}}
 
 // ===== Soins beauté =====
