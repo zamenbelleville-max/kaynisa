@@ -4,7 +4,7 @@ Page unique, servie par GitHub Pages. Elle reprend le contenu du site bio : accu
 
 ## Où modifier
 
-- `index.html`, bloc `CONFIG` : adresse des mesures (`statsUrl`), Instagram, groupe WhatsApp, Snapchat.
+- `index.html`, bloc `CONFIG` : adresse des mesures (`statsUrl`), adresse du paiement (`checkoutUrl`), Instagram, groupe WhatsApp, Snapchat.
 - Parfums : tableau `DATA` (code, marque, nom, genre F/H/M, gamme std/lux/lxy, prix 70 ml / 30 ml / 15 ml, familles).
 - Soins : tableau `SOINS` (nom, étape, types de peau, objectifs, public, prix, photo).
 - Textes, histoire, catalogues et liens Chogan : directement dans le HTML de l'accueil.
@@ -65,6 +65,26 @@ function json_(o) {
   return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);
 }
 ```
+
+## Boutique et paiement (Stripe)
+
+- La boutique se construit à partir du site : parfums (`DATA`), Mythologik (`MYTH` et la fonction `buildBoutique`), soins avec prix (`SOINS`, champ `prix`). Un prix modifié sur le site apparaît dans la boutique.
+- Le montant débité vient de la table `CAT` de `backend/paiement.gs`. **Si vous changez un prix, changez-le aussi dans cette table**, puis redéployez le script.
+- Tant que `checkoutUrl` est vide, le bouton « Payer » affiche « Paiement bientôt disponible ».
+
+Mise en place, une seule fois, en mode test :
+
+1. Dans Stripe, activez le mode test. Dans **Développeurs > Clés API**, copiez la clé secrète de test (elle commence par `sk_test_`). Ne la collez jamais dans le code ni dans un message.
+2. Dans Stripe, créez un tarif de livraison (par exemple à 0 €) et copiez son identifiant (il commence par `shr_`).
+3. Google Apps Script : **Nouveau projet**, supprimez le contenu, collez le contenu de `backend/paiement.gs`.
+4. **Paramètres du projet** > **Propriétés du script**, ajoutez :
+   - `STRIPE_SECRET_KEY` = la clé `sk_test_…`
+   - `SITE_URL` = `https://zamenbelleville-max.github.io/kaynisa/` (avec le `/` final)
+   - `SHIPPING_RATE_ID` = l'identifiant `shr_…`
+5. **Déployer** > **Nouveau déploiement** > **Application web** : exécuter en tant que vous, accès « Tout le monde ». Copiez l'adresse qui se termine par `/exec` et transmettez-la pour `checkoutUrl`.
+6. Test : ajoutez un produit au panier, payez avec la carte `4242 4242 4242 4242`, une date future et un CVC quelconque.
+
+Passer en paiement réel (clé `sk_live_…`) seulement après avoir publié les mentions légales, les conditions de vente, la politique de livraison et le droit de rétractation, et une fois le compte Stripe vérifié.
 
 ## Mise en ligne
 

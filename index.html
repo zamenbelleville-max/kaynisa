@@ -98,11 +98,20 @@ header .btn{display:block;width:100%;margin:10px 0}
 .ad-bar>i{display:block;height:100%;background:var(--or)}
 .ad-bar.low>i{background:var(--rose)}
 #soinPhoto{display:none;width:100%;max-width:100%;height:auto;border-radius:3px;margin-top:14px}
+.chip{display:inline-block;border:1px solid var(--or);background:transparent;color:var(--ink);padding:9px 12px;border-radius:2px;font:inherit;font-size:.82rem;cursor:pointer;margin:4px 6px 0 0}
+.chip:hover,.chip:focus-visible{background:var(--rose);color:#171717;outline:none}
+.chip.gold{background:var(--or);color:#171717;border-color:var(--or);font-weight:500}
+.btns{display:flex;flex-wrap:wrap}
+body.has-bar main{padding-bottom:110px}
+#panierBar{position:fixed;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:40;width:calc(100% - 24px);background:var(--or);color:#171717;border:0;padding:14px 16px;border-radius:2px;font:500 .92rem Montserrat,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.35);cursor:pointer;text-align:center}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 72px);z-index:45;background:#202020;color:#F6F1E8;border:1px solid var(--or);padding:12px 16px;border-radius:2px;font-size:.88rem;max-width:90%;text-align:center}
 
 </style></head><body>
 <div id="splash" aria-hidden="true"><img src="photos/bio/logo.png" alt=""></div>
 <div id="ptr" aria-hidden="true"><div class="spin"></div></div>
 
+<button id="panierBar" class="hide" type="button"></button>
+<div id="toast" class="hide" role="status" aria-live="polite"></div>
 <div class="topbar hide" id="topbar"><button id="backBtn" class="backbtn" aria-label="Retour"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7"/></svg></button><div class="topname">KAYNISA</div><span class="topspacer" aria-hidden="true"></span></div>
 
 <main>
@@ -112,7 +121,7 @@ header .btn{display:block;width:100%;margin:10px 0}
 <h1>KAYNISA</h1>
 <div class="sub">Parfums · Beauté · Maison</div>
 <p class="slogan">L’élégance laisse une empreinte.</p>
-<button class="btn" id="btnParfum">Trouve ton parfum</button><button class="btn line" id="btnSoin">Trouve ton soin de beauté</button><a class="btn line" href="#catalogues">Mes catalogues</a>
+<button class="btn" id="btnParfum">Trouve ton parfum</button><button class="btn line" id="btnSoin">Trouve ton soin de beauté</button><a class="btn line" href="#catalogues">Mes catalogues</a><button class="btn line" id="btnBoutique">Boutique</button>
 </header>
 <div class="social" id="social1"></div>
 <img class="ban" src="photos/bio/banner.jpg" alt="Une femme voilée, de dos, face au soleil levant">
@@ -176,6 +185,31 @@ header .btn{display:block;width:100%;margin:10px 0}
 </section>
 
 
+<section id="boutique" class="hide">
+  <p class="tag">Boutique</p>
+  <h2>Tous nos produits</h2>
+  <input id="bqSearch" type="search" placeholder="Rechercher un parfum, un soin…" autocomplete="off" style="margin-top:12px">
+  <div class="btns" style="margin:4px 0 6px"><button class="chip" data-bqcat="">Tout</button><button class="chip" data-bqcat="Parfum">Parfums</button><button class="chip" data-bqcat="Mythologik">Mythologik</button><button class="chip" data-bqcat="Soin">Soins</button></div>
+  <p class="note" id="bqCount" style="margin:0 0 12px"></p>
+  <div id="bqList"></div>
+  <p class="note">Les frais de livraison, s'il y en a, sont indiqués à l'étape de paiement.</p>
+</section>
+
+
+<section id="panier" class="hide">
+  <p class="tag">Votre panier</p>
+  <h2>Panier</h2>
+  <div id="pnList" style="margin-top:14px"></div>
+  <div class="card">
+    <div class="row" style="justify-content:space-between"><span>Total</span><strong id="pnTotal"></strong></div>
+    <p class="note" style="margin:10px 0 0">Paiement sécurisé par Stripe. Les frais de livraison, s'il y en a, sont indiqués à l'étape de paiement.</p>
+    <button class="btn" id="payBtn">Payer en ligne</button>
+    <p id="payMsg" class="note" style="margin:8px 0 0"></p>
+  </div>
+  <button class="linkbtn" id="panierVider">Vider le panier</button>
+</section>
+
+
 <section id="quiz" class="hide">
   <div class="bar"><i id="progress"></i></div>
   <div class="label" id="qnum"></div>
@@ -221,7 +255,7 @@ header .btn{display:block;width:100%;margin:10px 0}
 
 </main>
 <script>
-var CONFIG={statsUrl:'https://script.google.com/macros/s/AKfycbwwrFYz7Z1_5XLJx6Hj7GQCrDAgRF4Q-RVC60Uk3VSTlKi5b1tt4LiZGrAS91OJDCZD/exec',instagramUrl:'https://www.instagram.com/k.a.y.n.i.s.a',whatsappGroup:'https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&p=i&iam=2',snapchatUrl:'https://www.snapchat.com/add/kkaynisa'};
+var CONFIG={checkoutUrl:'',statsUrl:'https://script.google.com/macros/s/AKfycbwwrFYz7Z1_5XLJx6Hj7GQCrDAgRF4Q-RVC60Uk3VSTlKi5b1tt4LiZGrAS91OJDCZD/exec',instagramUrl:'https://www.instagram.com/k.a.y.n.i.s.a',whatsappGroup:'https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&p=i&iam=2',snapchatUrl:'https://www.snapchat.com/add/kkaynisa'};
 var DATA=[["001","Paco Rabanne","One Million","H","std",35,18,11.9,["boise"]],["002","Armani","Acqua di Giò","H","std",35,18,11.9,["aromatique"]],["003","Dior","Fahrenheit","H","std",35,18,11.9,["aromatique","fougere"]],["004","D&G","The One","H","std",35,18,11.9,["boise","epice"]],["006","YSL","Opium","F","std",35,18,11.9,["oriental","epice"]],["007","Dior","J’adore","F","std",35,18,11.9,["floral","fruite"]],["010","Thierry Mugler","Alien","F","std",35,18,11.9,["oriental","boise"]],["011","D&G","Light Blue","F","std",35,18,11.9,["floral","fruite"]],["012","Dior","Eau Sauvage","H","std",35,18,11.9,["citrus","aromatique"]],["014","YSL","Manifesto","F","std",35,18,11.9,["oriental","floral"]],["015","Laura Biagiotti","Roma Uomo","H","std",35,18,11.9,["oriental","boise"]],["016","JP Gaultier","Le Mâle","H","std",35,18,11.9,["oriental","fougere"]],["018","Cartier","Déclaration","H","std",35,18,11.9,["boise","floral","musque"]],["019","Paco Rabanne","Lady Million","F","std",35,18,11.9,["floral","fruite"]],["020","YSL","La Nuit de l’Homme","H","std",35,18,11.9,["boise","epice"]],["021","D&G","Light Blue","H","std",35,18,11.9,["citrus","aromatique"]],["022","Hermès","Terre d’Hermès","H","std",35,18,11.9,["boise","epice"]],["023","Dior","Hypnotic Poison","F","std",35,18,11.9,["oriental"]],["024","Chanel","Chanel N°5","F","std",35,18,11.9,[]],["025","Narciso Rodriguez","For Her","F","std",35,18,11.9,["floral","boise","musque"]],["026","Kenzo","Flower","F","std",35,18,11.9,[]],["027","Lancôme","Trésor","F","std",35,18,11.9,["oriental","floral"]],["028","Thierry Mugler","Angel","F","std",35,18,11.9,["oriental"]],["029","Issey Miyake","L’Eau d’Issey","F","std",35,18,11.9,["floral"]],["030","Paco Rabanne","Black XS","H","std",35,18,11.9,[]],["032","Viktor & Rolf","Spice Bomb","H","std",35,18,11.9,["boise","epice"]],["033","Armani","Black Code","H","std",35,18,11.9,["oriental","epice"]],["037","Bvlgari","Man","H","std",35,18,11.9,["oriental","boise"]],["038","Chanel","Bleu","H","std",35,18,11.9,["boise","aromatique"]],["039","Dior","Miss Dior Chérie","F","std",35,18,11.9,["chypre","fruite"]],["040","Lancôme","Hypnôse","F","std",35,18,11.9,["oriental"]],["042","Lancôme","La Vie est Belle","F","std",35,18,11.9,["floral","fruite"]],["044","Creed","Silver Mountain","M","lux",48,25.5,14.9,["aromatique"]],["047","Versace","Crystal Noir","F","std",35,18,11.9,["oriental","floral"]],["048","Chanel","Allure Homme","H","std",35,18,11.9,["oriental","boise"]],["049","D&G","Dolce","F","std",35,18,11.9,["floral"]],["051","Chanel","Coco Mademoiselle","F","std",35,18,11.9,["oriental","floral"]],["052","Cartier","Pasha 150","H","std",35,18,11.9,["boise","aromatique"]],["053","Narciso Rodriguez","Narciso","F","std",35,18,11.9,["floral","boise","musque"]],["054","Tom Ford","Black Orchid","M","std",35,18,11.9,["oriental","floral"]],["055","YSL","Black Opium","F","std",35,18,11.9,["cuir"]],["056","Givenchy","Ange ou Démon","F","std",35,18,11.9,["oriental","floral"]],["057","Bvlgari","Omnia Amethyste","F","std",35,18,11.9,["floral","boise","musque"]],["061","Paco Rabanne","Invictus","H","std",35,18,11.9,["boise"]],["062","D&G","Intenso","H","std",35,18,11.9,["boise","aromatique"]],["064","Bvlgari","Omnia Indian Garnet","F","std",35,18,11.9,["oriental","floral"]],["067","Paco Rabanne","Olympéa","F","std",35,18,11.9,["oriental","floral"]],["068","Creed","Aventus","H","lux",57,29.5,17.9,["chypre","fruite"]],["069","Profumum Roma","Acqua di Sale","H","std",35,18,11.9,["aromatique"]],["070","D&G","The One","F","std",35,18,11.9,[]],["071","Chanel","Allure","F","std",35,18,11.9,["floral"]],["072","Reminiscence","Patchouli","M","std",35,18,11.9,["oriental","boise"]],["073","Creed","Himalaya","M","lux",48,25.5,14.9,["oriental","boise"]],["074","Nasomatto","Black Afgano","H","lxy",52,0,19.9,["boise","aromatique"]],["075","Clive Christian","X for Men","H","lxy",52,0,19.9,["oriental","fougere"]],["076","Armani","Acqua di Gioia","F","std",35,18,11.9,["floral"]],["079","YSL","Myslf","H","std",35,18,11.9,[]],["080","Armani","Sì","F","std",35,18,11.9,["chypre","fruite"]],["081","JP Gaultier","Classique Essence","F","std",35,18,11.9,["cuir","floral"]],["082","Ferragamo","Signorina","F","std",35,18,11.9,["floral","fruite"]],["084","Versace","Dylan Blue","H","std",35,18,11.9,["aromatique","fougere"]],["085","Chanel","Chance","F","std",35,18,11.9,["chypre","floral"]],["086","Mont Blanc","Legend","H","std",35,18,11.9,["aromatique","fougere"]],["087","Azzaro","Wanted","H","std",35,18,11.9,["boise","epice"]],["088","Bvlgari","Man in Black","H","std",35,18,11.9,["oriental","floral"]],["089","YSL","Mon Paris","F","std",35,18,11.9,["chypre","fruite"]],["090","Dior","Poison Girl","F","std",35,18,11.9,["oriental"]],["091","Azzaro","Chrome","H","std",35,18,11.9,["citrus","aromatique"]],["093","Creed","Aventus for Her","F","lux",57,29.5,17.9,["chypre","fruite"]],["094","Dior","Sauvage","H","lux",48,25.5,14.9,["aromatique","fougere"]],["096","Chanel","Gabrielle","F","std",35,18,11.9,["floral"]],["097","Ferragamo","Amo","F","std",35,18,11.9,["oriental","floral"]],["098","Dior","Joy","F","std",35,18,11.9,["floral","boise","musque"]],["099","Tom Ford","Mandarino di Amalfi","M","lux",45,23.5,13.9,["citrus","aromatique"]],["100","Montale","White Aoud","M","std",35,18,11.9,["floral","boise","musque"]],["101","D&G","Velvet Amber Skin","M","lxy",52,0,19.9,["oriental"]],["102","D&G","Velvet Amber Sun","M","lxy",52,0,19.9,["oriental","boise"]],["105","Montale","Intense Café","M","std",35,18,11.9,["oriental"]],["106","Tom Ford","Fucking Fabulous","M","lxy",52,0,19.9,["cuir"]],["109","Dior","J’adore L’Or","F","lxy",52,0,19.9,["oriental","floral"]],["110","Tiziana Terenzi","Kirké","M","lux",48,25.5,14.9,["chypre","fruite"]],["111","Tom Ford","Lost Cherry","M","lxy",52,0,19.9,["oriental","floral"]],["112","Tom Ford","Neroli Portofino","M","lxy",52,0,19.9,["citrus","aromatique"]],["113","Louis Vuitton","Sur la Route","H","lux",57,29.5,17.9,["citrus","aromatique"]],["114","Louis Vuitton","Ombre Nomade","M","lux",48,25.5,14.9,["oriental","boise"]],["115","Lancôme","Idôle","F","std",35,18,11.9,["chypre","floral"]],["116","Cacharel","Yes I Am","F","std",35,18,11.9,["oriental","floral"]],["117","Tom Ford","Tobacco Vanille","M","lxy",52,0,19.9,["oriental","epice"]],["118","Maison F. Kurkdjian","Baccarat Rouge 540","M","lxy",52,0,19.9,["oriental","floral"]],["119","JP Gaultier","Scandal","F","std",35,18,11.9,["chypre","floral"]],["120","Guerlain","La Petite Robe Noire","F","std",35,18,11.9,["oriental"]],["121","Givenchy","L’Interdit","F","std",35,18,11.9,["oriental","floral"]],["122","YSL","Libre","F","lux",48,25.5,14.9,["oriental","fougere"]],["123","Kilian","Good Girl Gone Bad","F","lxy",52,0,19.9,["floral","fruite"]],["124","Morph","Zeta","M","lxy",52,0,19.9,["oriental"]],["125","Tom Ford","Sole di Positano Acqua","M","lxy",52,0,19.9,["citrus"]],["126","Tom Ford","Soleil Blanc","M","lxy",52,0,19.9,["oriental","floral"]],["127","Tom Ford","Oud Wood","M","lxy",52,0,19.9,["oriental","boise"]],["128","Tom Ford","Vanille Fatale","M","lxy",52,0,19.9,["oriental"]],["129","Xerjoff","Erba Pura","M","lxy",52,0,19.9,["oriental"]],["130","Orto Parisi","Megamare","M","lxy",65,0,22.9,["aromatique"]],["131","Carolina Herrera","Good Girl","F","lux",48,25.5,14.9,["oriental","floral"]],["132","Armani","My Way","F","lux",45,23.5,13.9,["oriental","floral"]],["133","Prada","Paradoxe","F","std",35,18,11.9,["oriental","floral"]],["134","Tom Ford","Bitter Peach","M","lxy",52,0,19.9,["oriental"]],["135","Dior","Bois d’Argent","M","lux",57,29.5,17.9,["musque"]],["136","Dior","Dior Homme Intense","H","lux",45,23.5,13.9,["boise","floral","musque"]],["137","Xerjoff","XJ 1861 Naxos","M","lxy",52,0,19.9,["citrus"]],["138","Ojar","Wood Whisper","M","lxy",52,0,19.9,["boise"]],["139","Louis Vuitton","Les Sables Roses","M","lxy",65,0,22.9,["oriental","floral"]],["140","Versace","Éros","H","std",35,18,11.9,["aromatique","fougere"]],["141","The Spirit of Dubai","Turath","M","lxy",65,0,22.9,["oriental","boise"]],["142","Tom Ford","Ombre Leather","M","lux",57,29.5,17.9,["cuir"]],["143","Matière Première","Vanilla Powder","M","lxy",52,0,19.9,["boise"]],["144","Giardini di Toscana","Bianco Latte","M","lxy",52,0,19.9,[]],["145","D&G","Devotion","F","std",35,18,11.9,[]],["146","Pierre Balmain","Rouge","M","lxy",65,0,22.9,[]],["147","Hugo Boss","Boss Bottled Absolu","H","std",35,18,11.9,[]],["148","Burberry","Goddess","F","std",35,18,11.9,[]],["150","Hugo Boss","Hugo","H","std",35,18,11.9,[]],["151","Gucci","Guilty","F","std",35,18,11.9,[]],["152","Gucci","Guilty","H","std",35,18,11.9,[]],["153","Chloé","Chloé","F","std",35,18,11.9,[]],["154","Chloé","Love Chloé","F","std",35,18,11.9,[]],["155","Calvin Klein","CK One","M","std",35,18,11.9,[]],["156","Hugo Boss","Hugo","F","std",35,18,11.9,[]],["157","Hugo Boss","The Scent","H","std",35,18,11.9,[]],["158","Gucci","Flora","F","std",35,18,11.9,[]],["159","Burberry","Burberry for Women","F","std",35,18,11.9,[]],["160","Burberry","Burberry for Men","H","std",35,18,11.9,[]],["161","Valentino","Born in Roma Intense","F","std",35,18,11.9,[]],["162","Valentino","Born in Roma Intense","H","std",35,18,11.9,[]],["163","Miu Miu","Mutine","F","lux",45,23.5,13.9,[]],["164","Prada","Paradigme","H","lux",45,23.5,13.9,[]]]; /* [code,marque,nom,genre,gamme,p70,p30,p15,familles] */
 var WA="https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&p=i&iam=2";
 var CFG={whatsapp:WA};
@@ -244,6 +278,163 @@ var qi=0,ans=[],last=null;
 function price(p,fm){var l=p[4]==="lxy";if(fm==="15")return{l:"15 ml",v:p[7]};if(fm==="30"&&!l)return{l:"30 ml",v:p[6]};return{l:l?"50 ml":"70 ml",v:p[5]}}
 function rq(){var d=Q[qi];$("qq").textContent=d.q;$("pg").style.width=(qi/Q.length*100)+"%";var o=$("qo");o.innerHTML="";d.o.forEach(function(a){var b=document.createElement("button");b.className="opt";b.textContent=a[0];b.onclick=function(){ans.push(a[1]);qi++;qi<Q.length?rq():fin()};o.appendChild(b)})}
 
+// ===== Boutique et panier =====
+var MYTH = [["AFRODITE", "Afrodite"], ["ARTEMIDE", "Artemide"], ["MEDUSA", "Medusa"], ["APOLLO", "Apollo"], ["ERMES", "Ermes"], ["ZEUS", "Zeus"], ["ARES", "Ares"]];
+var ETAPE_LBL = { demaquillant: "Démaquillage", nettoyant: "Nettoyage", gommage: "Gommage", masque: "Masque", serum: "Sérum", contour: "Contour des yeux", creme: "Crème", corps: "Corps", cheveux: "Cheveux" };
+var BOUTIQUE = [], BYID = {};
+// Catalogue construit à partir de DATA (parfums), MYTH (Mythologik) et SOINS (soins avec prix)
+function buildBoutique() {
+  BOUTIQUE = []; BYID = {};
+  function add(prod) { BOUTIQUE.push(prod); prod.sizes.forEach(function (s) { BYID[s.id] = { p: prod, s: s }; }); }
+  DATA.forEach(function (p) {
+    var t = [];
+    if (p[4] !== "lxy") { if (p[5]) t.push(["70", p[5]]); if (p[6]) t.push(["30", p[6]]); }
+    else if (p[5]) t.push(["50", p[5]]);
+    if (p[7]) t.push(["15", p[7]]);
+    add({ key: "P" + p[0], cat: "Parfum", nom: p[2], marque: p[1],
+      sub: GN[p[3]] + (p[8].length ? " · " + p[8].map(function (f) { return FAM[f]; }).join(", ") : ""),
+      sizes: t.map(function (x) { return { id: "P-" + p[0] + "-" + x[0], fmt: x[0] + " ml", cents: Math.round(x[1] * 100) }; }) });
+  });
+  MYTH.forEach(function (m) {
+    add({ key: "MY-" + m[0], cat: "Mythologik", nom: m[1], marque: "Mythologik",
+      sub: m[0] === "ARES" ? "Édition limitée" : "Parfum mythologique",
+      sizes: [{ id: "MY-" + m[0], fmt: "100 ml", cents: 29900 }] });
+  });
+  add({ key: "MY-SET", cat: "Mythologik", nom: "Set découverte", marque: "Mythologik", sub: "Les 7 parfums en 3 ml",
+    sizes: [{ id: "MY-SET", fmt: "7 × 3 ml", cents: 2490 }] });
+  SOINS.forEach(function (x) {
+    var m = x.prix && x.prix.match(/^\s*(\d+),(\d{2})\s*€\s*\((.*)\)\s*$/);
+    if (!m) return;
+    add({ key: "S-" + x.id, cat: "Soin", nom: x.nom, marque: x.marque, sub: ETAPE_LBL[x.etape] || x.etape,
+      sizes: [{ id: "S-" + x.id, fmt: m[3], cents: parseInt(m[1], 10) * 100 + parseInt(m[2], 10) }] });
+  });
+}
+var CART_KEY = "kaynisa_panier";
+var BQ_CAT = "";
+function panierLoad() {
+  try {
+    var c = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+    return Array.isArray(c) ? c.filter(function (l) { return BYID[l.id] && l.qty > 0; }) : [];
+  } catch (e) { return []; }
+}
+function panierSave() { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) {} }
+var cart = [];
+function fmtEur(c) { return (c / 100).toFixed(2).replace(".", ",") + " €"; }
+function norm(s) { return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, ""); }
+function nbArticles() { return cart.reduce(function (a, l) { return a + l.qty; }, 0); }
+function totalCart() { return cart.reduce(function (a, l) { return a + BYID[l.id].s.cents * l.qty; }, 0); }
+function toast(msg) {
+  var t = $("toast"); t.textContent = msg; t.classList.remove("hide");
+  clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.add("hide"); }, 2400);
+}
+function majPanier() {
+  var n = nbArticles();
+  document.body.classList.toggle("has-bar", n > 0);
+  var bar = $("panierBar");
+  bar.classList.toggle("hide", n === 0 || CURRENT === "panier");
+  bar.textContent = "Panier · " + n + (n > 1 ? " articles" : " article") + " · " + fmtEur(totalCart()) + "  →";
+  if (CURRENT === "panier") renderPanier();
+}
+function ajouter(id) {
+  if (!BYID[id]) return;
+  var l = cart.find(function (x) { return x.id === id; });
+  if (l) l.qty = Math.min(20, l.qty + 1); else cart.push({ id: id, qty: 1 });
+  panierSave(); majPanier();
+  toast("Ajouté : " + BYID[id].p.nom + " · " + BYID[id].s.fmt);
+}
+function changer(id, d) {
+  var l = cart.find(function (x) { return x.id === id; });
+  if (!l) return;
+  l.qty += d;
+  if (l.qty <= 0) cart = cart.filter(function (x) { return x.id !== id; });
+  panierSave(); majPanier();
+}
+function retirer(id) { cart = cart.filter(function (x) { return x.id !== id; }); panierSave(); majPanier(); }
+function chipsP(p) {
+  var prod = BOUTIQUE.find(function (b) { return b.key === "P" + p[0]; });
+  if (!prod) return "";
+  return prod.sizes.map(function (s) { return '<button class="chip" data-add="' + s.id + '">+ ' + s.fmt + ' · ' + fmtEur(s.cents) + '</button>'; }).join("");
+}
+function chipsS(p) {
+  var it = BYID["S-" + p.id];
+  if (!it) return "";
+  return '<button class="chip gold" data-add="' + it.s.id + '">Ajouter au panier · ' + fmtEur(it.s.cents) + '</button>';
+}
+function renderBoutique() {
+  var q = norm($("bqSearch").value.trim()), box = $("bqList");
+  var list = BOUTIQUE.filter(function (p) {
+    return (!BQ_CAT || p.cat === BQ_CAT) && (!q || norm(p.nom + " " + p.marque + " " + p.sub).indexOf(q) > -1);
+  });
+  box.innerHTML = "";
+  list.forEach(function (p) {
+    var d = document.createElement("div"); d.className = "card";
+    d.innerHTML = '<div class="label"></div><div class="name"></div><div class="fam"></div><div class="btns" style="margin-top:8px"></div>';
+    d.querySelector(".label").textContent = p.cat;
+    d.querySelector(".name").textContent = p.nom;
+    d.querySelector(".fam").textContent = p.sub;
+    var bt = d.querySelector(".btns");
+    p.sizes.forEach(function (s) {
+      var b = document.createElement("button"); b.className = "chip"; b.setAttribute("data-add", s.id);
+      b.textContent = "+ " + s.fmt + " · " + fmtEur(s.cents); bt.appendChild(b);
+    });
+    box.appendChild(d);
+  });
+  $("bqCount").textContent = list.length + (list.length > 1 ? " produits" : " produit");
+}
+function renderPanier() {
+  var box = $("pnList");
+  box.innerHTML = "";
+  if (!cart.length) box.innerHTML = '<p class="note" style="margin:0 0 16px">Votre panier est vide.</p>';
+  cart.forEach(function (l) {
+    var it = BYID[l.id];
+    var d = document.createElement("div"); d.className = "card";
+    d.innerHTML = '<div class="name"></div><div class="fam"></div>'
+      + '<div class="row" style="margin-top:12px;align-items:center;justify-content:space-between">'
+      + '<span><button class="chip" data-qty="-1" data-id="' + l.id + '" aria-label="Moins">−</button> <b class="qn"></b> <button class="chip" data-qty="1" data-id="' + l.id + '" aria-label="Plus">+</button></span>'
+      + '<span class="pr lt"></span></div>'
+      + '<button class="linkbtn" data-del="' + l.id + '" style="margin-top:8px">Retirer</button>';
+    d.querySelector(".name").textContent = it.p.nom;
+    d.querySelector(".fam").textContent = it.s.fmt + " · " + it.p.cat;
+    d.querySelector(".qn").textContent = l.qty;
+    d.querySelector(".lt").textContent = fmtEur(it.s.cents * l.qty);
+    box.appendChild(d);
+  });
+  $("pnTotal").textContent = fmtEur(totalCart());
+  $("payBtn").disabled = !cart.length;
+}
+async function payer() {
+  if (!cart.length) return;
+  if (!CONFIG.checkoutUrl) { $("payMsg").textContent = "Paiement bientôt disponible."; return; }
+  var lignes = cart.map(function (l) { return l.id + ":" + l.qty; }).join(",");
+  var base = CONFIG.checkoutUrl + (CONFIG.checkoutUrl.indexOf("?") > -1 ? "&" : "?") + "items=" + encodeURIComponent(lignes);
+  $("payBtn").disabled = true;
+  $("payMsg").textContent = "Redirection vers le paiement sécurisé…";
+  try {
+    var r = await fetch(base + "&format=json");
+    var j = await r.json();
+    if (j.url) { location.href = j.url; return; }
+    $("payMsg").textContent = j.error || "Le paiement n'est pas disponible pour le moment.";
+    $("payBtn").disabled = false;
+  } catch (e) {
+    window.open(base, "_blank");
+    $("payMsg").textContent = "La page de paiement s'ouvre dans un nouvel onglet.";
+    $("payBtn").disabled = false;
+  }
+}
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t || !t.closest) return;
+  var a = t.closest("[data-add]");
+  if (a) { e.preventDefault(); ajouter(a.getAttribute("data-add")); return; }
+  var q = t.closest("[data-qty]");
+  if (q) { changer(q.getAttribute("data-id"), parseInt(q.getAttribute("data-qty"), 10)); return; }
+  var r = t.closest("[data-del]");
+  if (r) { retirer(r.getAttribute("data-del")); return; }
+  var c = t.closest("[data-bqcat]");
+  if (c) { BQ_CAT = c.getAttribute("data-bqcat"); renderBoutique(); }
+});
+
+
 function fin(){
  var g=ans[0].g,t=ans[4].t,fm=ans[4].fm,w={},v={};
  ans.slice(1,4).forEach(function(a){(a.f||[]).forEach(function(f){w[f]=(w[f]||0)+1});v[a.v]=(v[a.v]||0)+1});
@@ -255,7 +446,7 @@ function fin(){
  last={prof:prof,top:top,fm:fm,lab:ans[4].lab,pour:ans[0].lab};
  track("resultat",{famille:famKey?FAM[famKey]:prof,codes:top.map(function(p){return p[0]}).join(","),decouverte:false});
  var h='<div class="card"><p class="tag">Votre profil</p><h2>'+prof+'</h2><p>Voici ma sélection pour vous, pensée pour '+ans[0].lab+', en '+ans[4].lab+'.</p></div>';
- top.forEach(function(p){var pr=price(p,fm);h+='<div class="card"><div class="row"><span class="num">'+p[0]+'</span><span class="m"><strong>'+p[2]+'</strong><small>inspiré de '+p[1]+' · '+TN[p[4]]+'</small>'+p[8].map(function(f){return'<span class="fm">'+FAM[f]+'</span>'}).join("")+'</span><span class="pr">'+pr.l+'<br><strong>'+eur(pr.v)+'</strong></span></div></div>'});
+ top.forEach(function(p){var pr=price(p,fm);h+='<div class="card"><div class="row"><span class="num">'+p[0]+'</span><span class="m"><strong>'+p[2]+'</strong><small>inspiré de '+p[1]+' · '+TN[p[4]]+'</small>'+p[8].map(function(f){return'<span class="fm">'+FAM[f]+'</span>'}).join("")+'</span><span class="pr">'+pr.l+'<br><strong>'+eur(pr.v)+'</strong></span></div><div class="btns">'+chipsP(p)+'</div></div>'});
  h+='<div class="card"><h3>Recevoir mon conseil personnalisé</h3><p>Écrivez-moi en privé : je vous conseille, je vous détaille les formats et les prix, sans engagement.</p><label for="pre">Votre prénom (facultatif)</label><input id="pre" placeholder="Prénom"><button class="btn" id="cp">Copier mon message</button><a class="btn" id="wi" href="'+IG+'" target="_blank" rel="noopener">Instagram</a><a class="btn line" href="'+SN+'" target="_blank" rel="noopener">Snapchat</a><a class="btn line hide" id="wa" target="_blank" rel="noopener">WhatsApp</a><p class="tag" id="ck" aria-live="polite"></p><p class="note">Copiez le message, puis ouvrez Instagram ou Snapchat et collez-le dans la discussion.</p></div><button class="btn line" id="again">Recommencer</button>';
  $("qbox").classList.add("hide");$("qres").innerHTML=h;$("qres").classList.remove("hide");
  if(CFG.whatsapp){$("wa").href=CFG.whatsapp;$("wa").classList.remove("hide")}
@@ -325,7 +516,7 @@ function finishSoin(){
     d.querySelector(".name").textContent=r.p.nom;
     d.querySelector(".fam").textContent="Gamme "+r.p.marque;
     d.querySelector("p").textContent=r.p.desc;
-    if(r.p.prix) d.querySelector(".price").textContent=r.p.prix; else d.querySelector(".price").remove();
+    if(r.p.prix){ d.querySelector(".price").textContent=r.p.prix; d.insertAdjacentHTML("beforeend",'<div class="btns">'+chipsS(r.p)+'</div>'); } else d.querySelector(".price").remove();
     box.appendChild(d);
   });
   show("soinres");
@@ -377,9 +568,10 @@ function renderAdmin(s){
 // ===== Navigation =====
 var NAV=[], CURRENT="home";
 function setScreen(id){
-  ["home","pq","quiz","soinres","admin"].forEach(function(s){ $(s).classList.toggle("hide", s!==id); });
+  ["home","pq","quiz","soinres","admin","boutique","panier"].forEach(function(s){ $(s).classList.toggle("hide", s!==id); });
   $("topbar").classList.toggle("hide", id==="home");
   CURRENT=id; window.scrollTo(0,0);
+  majPanier();
 }
 function show(id){
   if(id===CURRENT){ window.scrollTo(0,0); return; }
@@ -431,6 +623,26 @@ $("adminGo").onclick=function(){ openAdmin($("adminPass").value.trim()); };
 $("adminPass").addEventListener("keydown",function(e){ if(e.key==="Enter") openAdmin($("adminPass").value.trim()); });
 $("adminOut").onclick=function(){ try{ sessionStorage.removeItem("kaynisa_admin"); }catch(e){} $("adminPass").value=""; show("home"); };
 renderSocial();
+buildBoutique();
+cart = panierLoad();
+// ===== Boutique et panier : écouteurs =====
+$("btnBoutique").onclick = function () { BQ_CAT = ""; $("bqSearch").value = ""; renderBoutique(); show("boutique"); };
+$("bqSearch").addEventListener("input", renderBoutique);
+$("panierBar").onclick = function () { show("panier"); };
+$("payBtn").onclick = payer;
+$("panierVider").onclick = function () { cart = []; panierSave(); majPanier(); };
+(function () {
+  var qs = new URLSearchParams(location.search);
+  if (qs.get("paid")) {
+    cart = []; panierSave();
+    setTimeout(function () { toast("Merci ! Votre commande est confirmée."); }, 600);
+    history.replaceState(null, "", location.pathname);
+  } else if (qs.get("cancel")) {
+    setTimeout(function () { toast("Paiement annulé : votre panier est conservé."); }, 600);
+    history.replaceState(null, "", location.pathname);
+  }
+})();
+majPanier();
 setTimeout(function(){ $("splash").classList.add("gone"); },1800);
 (function(){
   var startY=0,pulling=false,dist=0,ptr=document.getElementById("ptr");
