@@ -89,6 +89,8 @@ Les produits sont dans le tableau `SOINS` (bloc script de `index.html`). Chaque 
 
 Les noms de gammes et les descriptions viennent des emballages photographiés, dont la lecture automatique a parfois déformé les noms. À relire avant diffusion, y compris les allégations sur la peau, qui doivent rester dans les limites autorisées pour les cosmétiques.
 
+Les photos de routine et de gamme sont dans le dossier `photos/` (une photo par type de peau, plus les gammes bébé et Peptilux). Elles sont affichées en tête de la routine.
+
 ## Photos des parfums
 
 Pas encore de photo par parfum. Quand vous en aurez, ajoutez un champ `photo` à chaque parfum du tableau `PRODUCTS` (adresse de l'image) et affichez-le dans la fiche.

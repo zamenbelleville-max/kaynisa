@@ -222,6 +222,7 @@ a.btn { display: block; text-align: center; text-decoration: none; background: v
     <div class="label">Soins beauté</div>
     <h2 id="soinTitle" style="font-size:28px;margin-top:6px"></h2>
     <p id="soinWhy" class="note" style="margin-top:10px"></p>
+    <img id="soinPhoto" alt="" style="width:100%;max-width:520px;border-radius:16px;margin-top:14px;display:none">
     <div id="soinSteps" style="margin-top:12px"></div>
     <div class="stack" style="margin-top:22px">
       <button id="soinHome">Retour à l'accueil</button>
@@ -626,6 +627,14 @@ function finishSoin() {
   }).filter(Boolean);
   $("soinTitle").textContent = cible === "bebe" ? "Routine bébé" : "Votre routine pour peau " + PEAU_LBL[peau];
   $("soinWhy").textContent = cible === "bebe" ? "Soins doux pour bébé." : "Objectif : " + OBJ_LBL[obj] + ".";
+  const PHOTO_ROUTINE = { seche: "photos/routine-seche.jpg", grasse: "photos/routine-grasse.jpg", mixte: "photos/routine-mixte.jpg", normale: "photos/routine-normale.jpg", mature: "photos/routine-mature.jpg", atopique: "photos/routine-atopique.jpg" };
+  let photo = PHOTO_ROUTINE[peau];
+  if (cible === "bebe") photo = "photos/gamme-bebe.jpg";
+  else if (obj === "anti-age" && cible === "femme") photo = "photos/gamme-peptilux-femme.jpg";
+  else if (obj === "anti-age" && cible === "homme") photo = "photos/gamme-peptilux-homme.jpg";
+  $("soinPhoto").src = photo;
+  $("soinPhoto").alt = "Gamme " + (cible === "bebe" ? "bébé" : "Peptilux");
+  $("soinPhoto").style.display = "block";
   const box = $("soinSteps");
   box.innerHTML = "";
   rows.forEach((r, i) => {
