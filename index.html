@@ -114,6 +114,28 @@ body.has-bar main{padding-bottom:110px}
 #vClose{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);left:12px;z-index:2;width:40px;height:40px;border-radius:50%;border:1px solid rgba(185,154,101,.7);background:rgba(23,23,23,.7);color:#F6F1E8;font:300 26px/1 Montserrat,sans-serif;cursor:pointer;padding:0;display:flex;align-items:center;justify-content:center}
 #vCount{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 16px);left:50%;transform:translateX(-50%);z-index:2;font-size:.75rem;letter-spacing:.12em;color:#B99A65;background:rgba(23,23,23,.7);padding:5px 12px;border-radius:14px;opacity:0;transition:opacity .35s ease;pointer-events:none;white-space:nowrap}
 #vCount.show{opacity:1}
+
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.actions .btn{margin:0;width:100%}
+#btnParfum{grid-column:1/-1}
+.tabs{display:flex;margin:28px 0 0;border-bottom:1px solid rgba(185,154,101,.35)}
+.tab{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--ink);opacity:.6;font:500 .8rem Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;padding:12px 2px;cursor:pointer}
+.tab[aria-selected="true"]{opacity:1;color:var(--or);border-bottom-color:var(--or)}
+.panel{padding-top:18px}
+.panel[hidden]{display:none!important}
+.rub{border:1px solid var(--or);border-radius:3px;margin:0 0 12px;padding:0;background:var(--card)}
+.rub>summary{list-style:none;display:flex;align-items:center;gap:14px;padding:12px 14px;color:var(--ink);font-size:1rem;font-family:"Cormorant Garamond",Georgia,serif}
+.rub>summary::-webkit-details-marker{display:none}
+.rub>summary span{flex:1;min-width:0}
+.rub>summary b{display:block;font-weight:600;font-size:1.2rem;line-height:1.2}
+.rub>summary small{display:block;font-family:Montserrat,sans-serif;font-size:.75rem;opacity:.75;margin-top:3px}
+.rub>summary::after{content:"+";color:var(--or);font:300 1.4rem/1 Montserrat,sans-serif}
+.rub[open]>summary::after{content:"\2212"}
+.rub .thumb{width:52px;height:52px;border-radius:3px;object-fit:cover;flex:none}
+.rub .lks{padding:0 14px 6px}
+.rub .note{margin:0 14px 14px}
+.story p{margin:0 0 14px}
+#t-rej details{margin-top:14px}
 </style></head><body>
 <div id="splash" aria-hidden="true"><img src="photos/bio/logo.png" alt=""></div>
 <div id="ptr" aria-hidden="true"><div class="spin"></div></div>
@@ -129,63 +151,46 @@ body.has-bar main{padding-bottom:110px}
 <h1>KAYNISA</h1>
 <div class="sub">Parfums · Beauté · Maison</div>
 <p class="slogan">L’élégance laisse une empreinte.</p>
-<button class="btn" id="btnParfum">Trouve ton parfum</button><button class="btn line" id="btnSoin">Trouve ton soin de beauté</button><a class="btn line" href="#catalogues">Mes catalogues</a><button class="btn line" id="btnBoutique">Boutique</button>
+<div class="actions">
+<button class="btn" id="btnParfum">Trouve ton parfum</button>
+<button class="btn line" id="btnSoin">Soin de beauté</button>
+<button class="btn line" id="btnBoutique">Boutique</button>
+</div>
 </header>
 <div class="social" id="social1"></div>
+<nav class="tabs" role="tablist" aria-label="Sections">
+<button class="tab" id="k-cat" role="tab" aria-controls="t-cat" aria-selected="true">Catalogues</button>
+<button class="tab" id="k-hist" role="tab" aria-controls="t-hist" aria-selected="false" tabindex="-1">Histoire</button>
+<button class="tab" id="k-rej" role="tab" aria-controls="t-rej" aria-selected="false" tabindex="-1">Rejoindre</button>
+</nav>
+<div id="t-cat" class="panel" role="tabpanel" aria-labelledby="k-cat">
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-parfums.jpg" alt=""><span><b>Parfums</b><small>Olfazeta · Mythologik</small></span></summary><div class="lks"><a class="lk" href="#" data-cat="olfazeta">Catalogue Olfazeta</a><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1758177649_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Mythologik</a></div></details>
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-maquillage.jpg" alt=""><span><b>Maquillage</b><small>Moni Amori</small></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1761039811_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Maquillage · Moni Amori</a></div></details>
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-soins.jpg" alt=""><span><b>Soins visage</b><small>Aurodhea · Peptilux · Lolum</small></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1755078679_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Aurodhea – Cosmétique</a><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1740410027_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Peptilux</a><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1744623371_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Lolum – Huiles</a></div></details>
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-maison.jpg" alt=""><span><b>Entretien maison</b><small>Brilhome</small></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1747141723_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Brilhome – Ménage</a></div></details>
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-complements.jpg" alt=""><span><b>Compléments</b><small>Supple fit</small></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1762853389_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Supple fit – Minceur &amp; compléments</a></div><p class="note">Consulte un professionnel de santé avant toute cure. Les résultats varient selon les personnes.</p></details>
+<details class="rub"><summary><img class="thumb" src="photos/bio/cat-bougies.jpg" alt=""><span><b>Bougies &amp; ambiances</b></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760969025_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Parfums d’ambiance &amp; bougies</a></div></details>
+<details class="rub"><summary><span><b>Plus d’univers Chogan</b></span></summary><div class="lks"><a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760953773_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Lunettes</a><a class="lk" href="https://acrobat.adobe.com/id/urn:aaid:sc:EU:bfddf9ca-592d-4967-99f4-c7da81c98b45" target="_blank" rel="noopener">Litaliani</a></div></details>
+</div>
+<div id="t-hist" class="panel" role="tabpanel" aria-labelledby="k-hist" hidden>
 <img class="ban" src="photos/bio/banner.jpg" alt="Une femme voilée, de dos, face au soleil levant">
-<details><summary>Mon histoire</summary>
+<div class="story">
 <p><strong>Une vie qui me ressemble, une liberté qui se construit.</strong></p>
 <p>Je suis la fondatrice de KAYNISA. Après plusieurs années dans le domaine du soin et de l’accompagnement, j’ai traversé une période de remise en question qui m’a poussée à revoir mes priorités. J’ai compris que je voulais construire un avenir différent : plus de liberté, d’indépendance et de possibilités.</p>
 <p>C’est ainsi qu’est née KAYNISA, une aventure entrepreneuriale autour du parfum, de la beauté et du bien-être, développée avec Chogan à la suite d’une belle rencontre.</p>
 <p>Aujourd’hui, mon ambition est de faire grandir mon activité, de m’épanouir personnellement et d’accompagner d’autres femmes à croire en elles et à oser entreprendre.</p>
-<p><strong>Ma mission :</strong> montrer aux femmes qu’il est possible de repartir de zéro, de révéler leur potentiel et de construire une vie qui leur ressemble. Plus qu’une marque, une ambition.</p></details>
-<section class="sec c" id="catalogues"><div class="rule"></div><h2>Mes catalogues</h2><p>Choisis ton univers, puis ouvre le catalogue.</p>
-<div class="nav"><a href="#parfums">Parfums</a><a href="#maquillage">Maquillage</a><a href="#soins">Soins visage</a><a href="#maison">Entretien maison</a><a href="#complements">Compléments</a><a href="#bougies">Bougies &amp; ambiances</a></div></section>
-
-<section class="sec" style="margin-top:22px">
-<div class="cat" id="parfums"><div class="ph" style="background-image:url(photos/bio/cat-parfums.jpg)"><h3>Parfums</h3><small>Olfazeta · Mythologik</small></div><div class="lks">
-<a class="lk gold" href="#" data-go="pq">Trouve ton parfum (questionnaire)</a>
-<a class="lk" href="#" data-cat="olfazeta">Catalogue Olfazeta</a>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1758177649_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Mythologik</a></div></div>
-
-<div class="cat" id="maquillage"><div class="ph" style="background-image:url(photos/bio/cat-maquillage.jpg)"><h3>Maquillage</h3><small>Moni Amori</small></div><div class="lks">
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1761039811_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Catalogue Maquillage · Moni Amori</a></div></div>
-
-<div class="cat" id="soins"><div class="ph" style="background-image:url(photos/bio/cat-soins.jpg)"><h3>Soins visage</h3><small>Aurodhea · Peptilux · Lolum</small></div><div class="lks"><a class="lk gold" href="#" data-go="soin">Trouve ton soin de beauté (questionnaire)</a>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1755078679_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Aurodhea – Cosmétique</a>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1740410027_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Peptilux</a>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1744623371_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Lolum – Huiles</a>
-</div></div>
-
-<div class="cat" id="maison"><div class="ph" style="background-image:url(photos/bio/cat-maison.jpg)"><h3>Entretien maison</h3><small>Brilhome</small></div><div class="lks">
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1747141723_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Brilhome – Ménage</a></div></div>
-
-<div class="cat" id="complements"><div class="ph" style="background-image:url(photos/bio/cat-complements.jpg)"><h3>Compléments</h3><small>Supple fit</small></div><div class="lks">
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1762853389_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Supple fit – Minceur &amp; compléments</a></div>
-<p class="note">Consulte un professionnel de santé avant toute cure. Les résultats varient selon les personnes.</p></div>
-
-<div class="cat" id="bougies"><div class="ph" style="background-image:url(photos/bio/cat-bougies.jpg)"><h3>Bougies &amp; ambiances</h3></div><div class="lks">
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760969025_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Parfums d’ambiance &amp; bougies</a></div></div>
-
-<div class="cat"><div class="lks"><p class="tag" style="margin:0 0 10px">Plus d’univers Chogan</p>
-<a class="lk" href="https://www.chogangroup.com/dflip/page_flip.php?doc=1760953773_documents#dflip-flipbookContainer/1/" target="_blank" rel="noopener">Lunettes</a>
-<a class="lk" href="https://acrobat.adobe.com/id/urn:aaid:sc:EU:bfddf9ca-592d-4967-99f4-c7da81c98b45" target="_blank" rel="noopener">Litaliani</a></div></div>
-</section>
-<section class="sec c"><div class="rule"></div><h2>Rejoins l’univers</h2>
-<div class="lks" style="padding:0;text-align:left">
-<a class="lk gold wa" href="https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c-.4 1-.2 2 .7 3.2 1 1.4 2.2 2.3 3.6 2.8 1 .3 1.6-.1 2-.7l.3-.8-1.7-.9-.6.6c-.3.2-1.5-.5-2.2-1.4-.5-.6-.7-1.2-.3-1.5l.4-.6-1-1.6z"/></svg><span>Rejoins les membres VIP<small>WhatsApp · Cercle KAYNISA · avant-premières et offres privées</small></span></span></a>
-<a class="lk rose" href="https://ig.me/m/k.a.y.n.i.s.a" target="_blank" rel="noopener">Commence ici · une opportunité à explorer</a>
-
-<a class="lk" href="https://www.instagram.com/k.a.y.n.i.s.a" target="_blank" rel="noopener">Instagram · @k.a.y.n.i.s.a</a>
-<a class="lk" href="https://www.snapchat.com/add/kkaynisa" target="_blank" rel="noopener">Snapchat · kkaynisa</a></div>
+<p><strong>Ma mission :</strong> montrer aux femmes qu’il est possible de repartir de zéro, de révéler leur potentiel et de construire une vie qui leur ressemble. Plus qu’une marque, une ambition.</p></div>
+</div>
+<div id="t-rej" class="panel" role="tabpanel" aria-labelledby="k-rej" hidden>
+<div class="lks" style="padding:0"><a class="lk gold wa" href="https://chat.whatsapp.com/FZAImHS8JEo3WrXQFtKBcm?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener"><span class="wi"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 0 0-7.7 13.6L3 21l4.5-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c-.4 1-.2 2 .7 3.2 1 1.4 2.2 2.3 3.6 2.8 1 .3 1.6-.1 2-.7l.3-.8-1.7-.9-.6.6c-.3.2-1.5-.5-2.2-1.4-.5-.6-.7-1.2-.3-1.5l.4-.6-1-1.6z"/></svg><span>Rejoins les membres VIP<small>WhatsApp · Cercle KAYNISA · avant-premières et offres privées</small></span></span></a>
+<a class="lk rose" href="https://ig.me/m/k.a.y.n.i.s.a" target="_blank" rel="noopener">Commence ici · une opportunité à explorer</a></div>
 <p class="note" style="margin:12px 0 0">Parrainage disponible · contact en privé pour en savoir plus.</p>
 <details><summary>Mes QR codes</summary><div class="qrs"><img src="photos/bio/qr-instagram.png" alt="QR code Instagram"><img src="photos/bio/qr-snapchat.png" alt="QR code Snapchat"></div></details>
-</section>
-<footer class="foot"><p class="slogan" style="font-size:1.2rem">Plus qu’une marque, une ambition.</p><p>Révéler son élégance. Construire son avenir.<br>En collaboration avec Chogan</p>
+</div>
+<footer class="foot"><p>Révéler son élégance. Construire son avenir.<br>En collaboration avec Chogan</p>
 <p>Nos parfums sont élaborés à partir de fragrances inspirées de senteurs connues du marché. Toute référence à une marque est utilisée uniquement à titre descriptif. Les noms et marques cités appartiennent à leurs propriétaires respectifs.</p></footer>
 <p class="c" style="margin-top:26px"><button class="linkbtn" id="adminOpen">Espace gestion</button></p>
 </div>
-
 <section id="pq" class="hide">
   <div id="qhome" class="c"><div class="rule"></div><h2>Quel parfum te révèle ?</h2><p>Cinq questions, deux minutes. Reçois une sélection selon les familles olfactives, puis écris-moi en privé pour la personnaliser.</p><button class="btn" id="go">Commencer</button></div>
   <div id="qbox" class="hide"><div class="bar"><i id="pg"></i></div><div class="card"><h2 id="qq"></h2><div id="qo"></div></div></div>
@@ -724,5 +729,21 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "ArrowLeft") montrer(VUE.i - 1);
   else if (e.key === "Escape") fermer();
 });
+</script>
+<script>
+// ===== Onglets de l'accueil =====
+(function () {
+  var onglets = document.querySelectorAll('[role="tab"]');
+  onglets.forEach(function (o) {
+    o.addEventListener('click', function () {
+      onglets.forEach(function (x) {
+        var actif = x === o;
+        x.setAttribute('aria-selected', actif ? 'true' : 'false');
+        x.tabIndex = actif ? 0 : -1;
+        document.getElementById(x.getAttribute('aria-controls')).hidden = !actif;
+      });
+    });
+  });
+})();
 </script>
 </body></html>
