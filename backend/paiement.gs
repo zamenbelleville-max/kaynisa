@@ -1,6 +1,9 @@
 // KAYNISA – paiement (Stripe Checkout). La table CAT donne le prix de chaque produit, en centimes. Si un prix change sur le site, changez-le aussi ici, puis redéployez.
 // Mise en place : voir README.md, section « Boutique et paiement (Stripe) ».
-// Propriétés du script : STRIPE_SECRET_KEY (sk_test_… d'abord), SITE_URL (avec / final), SHIPPING_RATE_ID (facultatif).
+// Propriétés du script : STRIPE_SECRET_KEY (sk_test_… d'abord), SITE_URL (avec / final).
+
+// Frais de livraison en France, en centimes (5,90 €). Doit rester égal à CONFIG.livraisonCents dans index.html.
+var FRAIS_LIVRAISON_CENTS = 590;
 
 var CAT = {
   "P-001-70": {nom: "One Million (inspiré de Paco Rabanne) – 70 ml", cents: 3500},
@@ -414,8 +417,10 @@ function doGet(e) {
     pl["success_url"] = site + "?paid=1";
     pl["cancel_url"] = site + "?cancel=1";
     pl["shipping_address_collection[allowed_countries][0]"] = "FR";
-    var tarif = props.getProperty("SHIPPING_RATE_ID");
-    if (tarif) pl["shipping_options[0][shipping_rate]"] = tarif;
+    pl["shipping_options[0][shipping_rate_data][type]"] = "fixed_amount";
+    pl["shipping_options[0][shipping_rate_data][display_name]"] = "Livraison";
+    pl["shipping_options[0][shipping_rate_data][fixed_amount][amount]"] = String(FRAIS_LIVRAISON_CENTS);
+    pl["shipping_options[0][shipping_rate_data][fixed_amount][currency]"] = "eur";
     lignes.forEach(function (l, i) {
       var c = CAT[l.id];
       if (!c) throw new Error("Produit inconnu : " + l.id);

@@ -15,6 +15,7 @@ Page unique, servie par GitHub Pages. Elle reprend le contenu du site bio : accu
 - Mot de passe : propriété `ADMIN_PASSWORD` du script Google (voir ci-dessous).
 - Chaque résultat parfum enregistre la famille dominante et les 3 parfums proposés.
 - Chaque message copié enregistre les parfums concernés (« parfums demandés »).
+- Le parcours d'achat est aussi enregistré, colonne B de la feuille : `ajout_boutique`, `ajout_quiz` et `ajout_soin` (ajout au panier), `paiement` (clic sur Payer), `commande` (paiement réussi), `annulation`. La colonne F donne le montant des articles, hors livraison. Rien à redéployer pour ça.
 - Les chiffres ne s'affichent qu'avec le bon mot de passe : c'est le script qui vérifie.
 
 Mise en place du script, une seule fois (avec votre compte Google) :
@@ -75,14 +76,14 @@ function json_(o) {
 Mise en place, une seule fois, en mode test :
 
 1. Dans Stripe, activez le mode test. Dans **Développeurs > Clés API**, copiez la clé secrète de test (elle commence par `sk_test_`). Ne la collez jamais dans le code ni dans un message.
-2. Dans Stripe, créez un tarif de livraison (par exemple à 0 €) et copiez son identifiant (il commence par `shr_`).
-3. Google Apps Script : **Nouveau projet**, supprimez le contenu, collez le contenu de `backend/paiement.gs`.
-4. **Paramètres du projet** > **Propriétés du script**, ajoutez :
+2. Google Apps Script : **Nouveau projet**, supprimez le contenu, collez le contenu de `backend/paiement.gs`.
+3. **Paramètres du projet** > **Propriétés du script**, ajoutez :
    - `STRIPE_SECRET_KEY` = la clé `sk_test_…`
    - `SITE_URL` = `https://zamenbelleville-max.github.io/kaynisa/` (avec le `/` final)
-   - `SHIPPING_RATE_ID` = l'identifiant `shr_…`
-5. **Déployer** > **Nouveau déploiement** > **Application web** : exécuter en tant que vous, accès « Tout le monde ». Copiez l'adresse qui se termine par `/exec` et transmettez-la pour `checkoutUrl`.
-6. Test : ajoutez un produit au panier, payez avec la carte `4242 4242 4242 4242`, une date future et un CVC quelconque.
+4. **Déployer** > **Nouveau déploiement** > **Application web** : exécuter en tant que vous, accès « Tout le monde ». Copiez l'adresse qui se termine par `/exec` et transmettez-la pour `checkoutUrl`.
+5. Test : ajoutez un produit au panier, payez avec la carte `4242 4242 4242 4242`, une date future et un CVC quelconque. Le total doit être celui des articles + 5,90 € de livraison.
+
+Les frais de livraison (5,90 € en France) sont fixés dans `backend/paiement.gs` (`FRAIS_LIVRAISON_CENTS`) et affichés dans le panier (`CONFIG.livraisonCents` dans index.html). Si vous changez le tarif, changez les deux, puis redéployez le script.
 
 Passer en paiement réel (clé `sk_live_…`) seulement après avoir publié les mentions légales, les conditions de vente, la politique de livraison et le droit de rétractation, et une fois le compte Stripe vérifié.
 
